@@ -78,26 +78,26 @@
 
     // CPU
     "cpu": {
-        "format": "CPU  {usage}%",
+        "format": "CPU {usage}%",
         "on-click": "alacritty -e htop"
     },
 
     // Memory
     "memory": {
-        "format": "RAM  {}%",
+        "format": "RAM {}%",
         "on-click": "alacritty -e htop"
     },
 
     // Harddisc space used
     "disk": {
         "interval": 30,
-        "format": "Disk  {percentage_used}%",
+        "format": "Disk {percentage_used}%",
         "path": "/",
         "on-click": "alacritty -e htop"
     }, 
 
     "hyprland/language": {
-        "format": "Lang  {short}"
+        "format": "Lang {short}"
     },
 
     // Group Hardware
