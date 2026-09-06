@@ -45,6 +45,7 @@ hl.bind(
 	hl.dsp.exec_cmd(home .. "/.config/scripts/open_web_app.sh https://mail.google.com/"),
 	{ description = "Open Gmail" }
 )
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("steam"), { description = "Open Steam" })
 hl.bind(
 	mainMod .. " + Y",
 	hl.dsp.exec_cmd(home .. "/.config/scripts/open_web_app.sh https://www.youtube.com/"),

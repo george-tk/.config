@@ -10,6 +10,11 @@ This repository contains my personal dotfiles, scripts, and automated installer 
   - [Step 2: Install Base Arch Linux (`archinstall`)](#step-2-install-base-arch-linux-archinstall)
   - [Step 3: Clone Configuration & Run Setup Script](#step-3-clone-configuration--run-setup-script)
 - [🔄 Updating the Repository](#-updating-the-repository)
+- [🎮 Gaming & Steam Guide](#-gaming--steam-guide)
+  - [1. Drivers & Compatibility Suite](#1-drivers--compatibility-suite)
+  - [2. Steam Global Configuration (GE-Proton)](#2-steam-global-configuration-ge-proton)
+  - [3. Steam Launch Options & Commands](#3-steam-launch-options--commands)
+  - [4. Hyprland Gaming Shortcuts & Features](#4-hyprland-gaming-shortcuts--features)
 - [🔧 Key Configuration Systems](#-key-configuration-systems)
   - [1. Bluetooth & Peripherals](#1-bluetooth--peripherals)
   - [2. GTK Theming & Legacy App Consistency](#2-gtk-theming--legacy-app-consistency)
@@ -82,6 +87,75 @@ git submodule update --init --recursive
 # Update submodules to latest remote commits:
 git submodule update --remote --recursive
 ```
+
+---
+
+## 🎮 Gaming & Steam Guide
+
+This setup is fully configured and optimized for Steam gaming on Arch Linux with **Intel Iris Xe Graphics** and **Hyprland**.
+
+### 1. Drivers & Compatibility Suite
+The automated [setup.sh](file:///home/georgek/.config/scripts/setup.sh) configures all graphics drivers, 32-bit multilib libraries, and gaming daemons:
+* **Vulkan & GPU Drivers:** `vulkan-intel`, `lib32-vulkan-intel`, `mesa`, `lib32-mesa`, `intel-media-driver` (64-bit hardware video acceleration).
+* **Audio & Compatibility:** `lib32-pipewire`, `lib32-pipewire-jack`, `lib32-libpulse`, `openal`, `lib32-openal` (3D positional audio for native Linux games).
+* **Performance Daemons & Runners:**
+  * **GameMode (`gamemode`, `lib32-gamemode`):** Automatic CPU governor switching to `performance`. Setup script adds your user to the `gamemode` group.
+  * **MangoHud (`mangohud`, `lib32-mangohud`):** On-screen HUD for FPS, frame times, CPU/GPU utilization, and thermals.
+  * **Gamescope (`gamescope`):** Valve's micro-compositor with built-in AMD FidelityFX Super Resolution (FSR) upscaling.
+  * **GE-Proton (`proton-ge-custom-bin`):** Custom Proton compatibility runner containing media codecs and game-specific patches.
+  * **Protontricks (`protontricks`):** Winetricks integration for Steam games.
+
+---
+
+### 2. Steam Global Configuration (GE-Proton)
+
+To ensure maximum game compatibility and avoid broken video cutscenes across your library:
+
+1. Open **Steam** $\rightarrow$ Click **Steam** (top left) $\rightarrow$ **Settings**.
+2. Navigate to the **Compatibility** tab.
+3. Turn **ON** `Enable Steam Play for supported titles`.
+4. Turn **ON** `Enable Steam Play for all other titles`.
+5. Under *Run other titles with:*, select **GE-Proton** (e.g., `GE-Proton11-6`).
+
+> [!NOTE]
+> **Windows-Only Games:** All Windows-only games automatically use your global GE-Proton runner.  
+> **Games with Native Linux Ports (e.g. *The Binding of Isaac*):** If an old Linux port fails to launch or lacks DLCs, right-click the game in Steam $\rightarrow$ **Properties** $\rightarrow$ **Compatibility** $\rightarrow$ check **"Force the use of a specific Steam Play compatibility tool"** and select **GE-Proton**.
+
+---
+
+### 3. Steam Launch Options & Commands
+
+Launch options in Steam allow you to activate performance tools, overlays, upscaling, or debugging per-game.
+
+To set launch options: Right-click any game in Steam $\rightarrow$ **Properties...** $\rightarrow$ **General** $\rightarrow$ **Launch Options**.
+
+| Launch Command | Effect & When to Use |
+| :--- | :--- |
+| *(Empty / None)* | **Default:** Standard game execution with no background overhead. Recommended if no tools are needed. |
+| `gamemoderun %command%` | **Performance Mode:** Temporarily switches the CPU scaling governor to `performance` and optimizes process scheduling while playing. |
+| `mangohud %command%` | **FPS & Stats HUD:** Renders an on-screen overlay showing FPS, frametime graphs, CPU/GPU load, VRAM, and temps. Toggle on/off in-game using <kbd>Right Shift</kbd> + <kbd>F12</kbd>. |
+| `gamemoderun mangohud %command%` | **Performance + Overlay:** Combines CPU performance governor with the MangoHud monitoring overlay. |
+| `gamescope -W 1920 -H 1080 -w 1280 -h 720 -F fsr -r 60 -- %command%` | **FSR Upscaling (FPS Booster):** Renders the game internally at 720p 60fps and upscales to 1080p using AMD FSR. Greatly improves framerates on Intel Iris Xe graphics for demanding 3D titles. |
+| `gamescope -W 1920 -H 1080 -w 1280 -h 720 -F fsr -r 60 -- gamemoderun mangohud %command%` | **Full Gaming Stack:** Combines 720p $\rightarrow$ 1080p FSR upscaling, GameMode CPU governor, and MangoHud stats overlay. |
+| `gamescope -W 1920 -H 1080 -w 1280 -h 720 -S integer -- %command%` | **Integer Scaling:** Renders pixel art / retro games at 720p with crisp integer pixel scaling to 1080p. |
+| `PROTON_LOG=1 %command%` | **Crash Debugging:** Enables verbose Proton logging. Generates a debug log file at `~/steam-<appid>.log` to diagnose games that fail to launch. |
+| `PROTON_NO_ESYNC=1 PROTON_NO_FSYNC=1 %command%` | **Compatibility Fix:** Disables fast synchronization primitives if an older title experiences thread lockups. |
+| `PROTON_USE_WINED3D=1 %command%` | **Legacy DirectX:** Forces Wine's OpenGL translator (WineD3D) instead of Vulkan (DXVK) for very old DirectX 8/9 games. |
+
+---
+
+### 4. Hyprland Gaming Shortcuts & Features
+
+* **Launch / Focus Steam:** <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>G</kbd>
+* **Toggle True Fullscreen:** <kbd>SUPER</kbd> + <kbd>ALT</kbd> + <kbd>M</kbd>
+* **Maximize (Keep Bar/Gaps):** <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>M</kbd>
+* **Switch Workspace (Leave Game Running):** <kbd>SUPER</kbd> + <kbd>1..9</kbd> (or <kbd>SUPER</kbd> + <kbd>W</kbd>)
+* **Return to Game Workspace:** <kbd>SUPER</kbd> + <kbd>1</kbd>
+* **Force Quit Active Game:** <kbd>SUPER</kbd> + <kbd>Q</kbd>
+* **Adaptive Sync & Low Latency:**
+  * Hyprland has `allow_tearing = true` in [general.lua](file:///home/georgek/.config/hypr/conf/general.lua) and `vrr = 1` in [misc.lua](file:///home/georgek/.config/hypr/conf/misc.lua).
+  * Window rules in [windowrules.lua](file:///home/georgek/.config/hypr/conf/windowrules.lua) automatically set `idle_inhibit = "focus"` (screen won't sleep while playing with a controller) and `immediate = true` for `steam_app_*`.
+* **Waybar Icons:** Steam windows display the `󰓓` logo, and running games display the `󰊴` gamepad icon in the left workspace pill.
 
 ---
 

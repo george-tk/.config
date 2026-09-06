@@ -118,6 +118,31 @@ PACKAGES=(
     "qt5-quickcontrols2"
     "qt5-graphicaleffects"
     "qt5-svg"
+
+    # Gaming & Steam (Intel Iris Xe & 32-bit Compatibility)
+    "steam"
+    "vulkan-intel"
+    "lib32-vulkan-intel"
+    "vulkan-icd-loader"
+    "lib32-vulkan-icd-loader"
+    "lib32-mesa"
+    "intel-media-driver"
+    "vulkan-tools"
+    "lib32-pipewire"
+    "lib32-pipewire-jack"
+    "lib32-libpulse"
+    "openal"
+    "lib32-openal"
+    "ttf-liberation"
+    "wqy-zenhei"
+    "gamemode"
+    "lib32-gamemode"
+    "mangohud"
+    "lib32-mangohud"
+    "gamescope"
+    "protontricks"
+    "joyutils"
+    "proton-ge-custom-bin"
 )
 
 # ----------------------------------------------------------
@@ -285,11 +310,18 @@ setup_cron() {
 # X. Time & Localization Configuration
 # ----------------------------------------------------------
 setup_timezone() {
-    log_info "Configuring Timezone (Europe/London) and NTP..."
+    log_info "Configuring Timezone (Europe/London), Locales and NTP..."
     
     # Set the timezone
     timedatectl set-timezone Europe/London
     
+    # Ensure en_GB.UTF-8 and en_US.UTF-8 (needed for Steam/Proton) locales are enabled
+    if [ -f /etc/locale.gen ]; then
+        sed -i 's/^#\(en_GB\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+        sed -i 's/^#\(en_US\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+        locale-gen
+    fi
+
     # Ensure Hardware Clock is set to UTC (The Linux standard)
     hwclock --systohc
     
@@ -299,7 +331,7 @@ setup_timezone() {
     # Force systemd-timesyncd to enable/start just in case
     systemctl enable --now systemd-timesyncd
     
-    log_success "Timezone set to Europe/London and NTP enabled."
+    log_success "Timezone set to Europe/London, locales generated, and NTP enabled."
 }
 # ----------------------------------------------------------
 # 6. Service Enabling
@@ -327,6 +359,16 @@ HandleLidSwitchDocked=ignore
 HandleLidSwitchExternalPower=ignore
 EOF
     log_success "Clamshell mode configuration created in /etc/systemd/logind.conf.d/lid.conf"
+}
+
+# ----------------------------------------------------------
+# 6c. Gaming & Performance Setup (GameMode permissions)
+# ----------------------------------------------------------
+setup_gaming() {
+    log_info "Configuring GameMode permissions for user: $REAL_USER..."
+    getent group gamemode >/dev/null 2>&1 || groupadd -r gamemode
+    usermod -aG gamemode "$REAL_USER"
+    log_success "User $REAL_USER added to gamemode group for CPU governor control."
 }
 
 # ----------------------------------------------------------
@@ -565,10 +607,15 @@ if [[ ! "$start_install" =~ ^[Yy]$ ]]; then
     exit 0
 fi
 
-# 3. Pacman Optimization (Parallel Downloads)
+# 3. Pacman Optimization (Parallel Downloads & Multilib)
 if grep -q "#ParallelDownloads" /etc/pacman.conf; then
     log_info "Enabling parallel downloads in pacman..."
     sed -i 's/#ParallelDownloads/ParallelDownloads/' /etc/pacman.conf
+fi
+
+if grep -q "^#\[multilib\]" /etc/pacman.conf; then
+    log_info "Enabling multilib repository in /etc/pacman.conf..."
+    sed -i '/^#\[multilib\]/{s/^#//;n;s/^#//}' /etc/pacman.conf
 fi
 
 # 4. Pacman Update
@@ -591,6 +638,7 @@ setup_timezone
 setup_cron
 enable_services
 setup_clamshell
+setup_gaming
 setup_gtk
 setup_thunar
 setup_shell

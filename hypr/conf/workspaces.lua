@@ -13,6 +13,11 @@ local ICON_MAP = {
 	code = "",
 	discord = "󰙯",
 	spotify = "󰓇",
+	steam = "󰓓",
+	["steam_app"] = "󰊴",
+	gamescope = "󰊴",
+	heroic = "󰊴",
+	lutris = "󰊴",
 	thunar = "",
 	nautilus = "",
 	["org.gnome.nautilus"] = "",
@@ -28,8 +33,12 @@ local function get_workspace_icon(win)
 	local cls = (win.class or ""):lower()
 	local title = (win.title or ""):lower()
 
-	-- Check web apps by class or title first
-	if cls:find("youtube", 1, true) or title:find("youtube", 1, true) then
+	-- Check steam games and web apps by class or title first
+	if cls:find("steam_app", 1, true) then
+		return "󰊴"
+	elseif cls:find("steam", 1, true) or title:find("steam", 1, true) then
+		return "󰓓"
+	elseif cls:find("youtube", 1, true) or title:find("youtube", 1, true) then
 		return "󰗃"
 	elseif cls:find("gmail", 1, true) or title:find("gmail", 1, true) or cls:find("mail.google.com", 1, true) then
 		return "󰊫"

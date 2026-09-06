@@ -9,6 +9,19 @@ hl.window_rule({
     size = { "40%", "40%" },
 })
 
+-- Steam: Float auxiliary dialogs and subwindows
+hl.window_rule({
+    match = { class = "^(steam)$", title = "^(Friends List.*|Steam Settings|Screenshot Uploader.*|Music Player.*|Steam Guard.*|Steam - News.*|Steam - Self Updater.*)$" },
+    float = true,
+})
+
+-- Steam Games: Prevent screen sleep / idle during gameplay and allow immediate tearing
+hl.window_rule({
+    match = { class = "^(steam_app_.*)$" },
+    idle_inhibit = "focus",
+    immediate = true,
+})
+
 -- Rofi: Handled by animations.conf and waybar_sync script
 -- No special rules needed here currently
 
@@ -23,3 +36,4 @@ hl.layer_rule({
     match = { namespace = "wlogout" },
     blur = true,
 })
+
