@@ -7,10 +7,13 @@ import sys
 CLASS_MAP = {
     "chrome-mail.google.com__-Default": "Gmail",
     "chrome-mail.google.com_-Default": "Gmail",
+    "chrome-mail.google.com__mail_u_0_-Default": "Gmail",
     "chrome-gemini.google.com__-Default": "Gemini",
     "chrome-gemini.google.com_-Default": "Gemini",
     "chrome-www.youtube.com__-Default": "YouTube",
     "chrome-www.youtube.com_-Default": "YouTube",
+    "chrome-pocketcasts.com__new-releases-Default": "Pocket Casts",
+    "chrome-pocketcasts.com__-Default": "Pocket Casts",
     "google-chrome": "Google Chrome",
     "kitty": "Kitty",
     "neovim": "Neovim",
@@ -19,10 +22,13 @@ CLASS_MAP = {
 ICON_MAP = {
     "chrome-mail.google.com__-Default": "gmail",
     "chrome-mail.google.com_-Default": "gmail",
+    "chrome-mail.google.com__mail_u_0_-Default": "gmail",
     "chrome-gemini.google.com__-Default": "gemini",
     "chrome-gemini.google.com_-Default": "gemini",
     "chrome-www.youtube.com__-Default": "youtube",
     "chrome-www.youtube.com_-Default": "youtube",
+    "chrome-pocketcasts.com__new-releases-Default": "pocketcasts",
+    "chrome-pocketcasts.com__-Default": "pocketcasts",
     "google-chrome": "google-chrome",
     "neovim": "nvim",
 }

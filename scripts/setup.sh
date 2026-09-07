@@ -519,10 +519,17 @@ EOF
     mkdir -p "$dest_icons"
     ln -sf "/usr/share/icons/Papirus/64x64/apps/gmail.svg" "$dest_icons/chrome-mail.google.com__-default.svg"
     ln -sf "/usr/share/icons/Papirus/64x64/apps/gmail.svg" "$dest_icons/chrome-mail.google.com_-default.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/gmail.svg" "$dest_icons/chrome-mail.google.com__mail_u_0_-default.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/gmail.svg" "$dest_icons/chrome-mail.google.com__mail_u_0_-Default.svg"
     ln -sf "/usr/share/icons/Papirus/64x64/apps/gemini.svg" "$dest_icons/chrome-gemini.google.com__-default.svg"
     ln -sf "/usr/share/icons/Papirus/64x64/apps/gemini.svg" "$dest_icons/chrome-gemini.google.com_-default.svg"
     ln -sf "/usr/share/icons/Papirus/64x64/apps/youtube.svg" "$dest_icons/chrome-www.youtube.com__-default.svg"
     ln -sf "/usr/share/icons/Papirus/64x64/apps/youtube.svg" "$dest_icons/chrome-www.youtube.com_-default.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/pocketcasts.svg" "$dest_icons/pocketcasts.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/pocketcasts.svg" "$dest_icons/chrome-pocketcasts.com__new-releases-default.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/pocketcasts.svg" "$dest_icons/chrome-pocketcasts.com__new-releases-Default.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/pocketcasts.svg" "$dest_icons/chrome-pocketcasts.com__-default.svg"
+    ln -sf "/usr/share/icons/Papirus/64x64/apps/pocketcasts.svg" "$dest_icons/chrome-pocketcasts.com__-Default.svg"
     
     sudo -u "$REAL_USER" -H gtk-update-icon-cache -f -t "$REAL_HOME/.local/share/icons/hicolor" 2>/dev/null || true
     chown -R "$REAL_USER:$REAL_USER" "$REAL_HOME/.local/share/icons" "$REAL_HOME/.local"

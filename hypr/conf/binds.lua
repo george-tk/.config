@@ -42,7 +42,7 @@ hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"), { description
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("google-chrome-stable --disable-features=Vulkan --ozone-platform-hint=auto"), { description = "Open Web Browser" })
 hl.bind(
 	mainMod .. " + G",
-	hl.dsp.exec_cmd(home .. "/.config/scripts/open_web_app.sh https://mail.google.com/"),
+	hl.dsp.exec_cmd(home .. "/.config/scripts/open_web_app.sh https://mail.google.com/mail/u/0/#inbox"),
 	{ description = "Open Gmail" }
 )
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("steam"), { description = "Open Steam" })
@@ -50,6 +50,11 @@ hl.bind(
 	mainMod .. " + Y",
 	hl.dsp.exec_cmd(home .. "/.config/scripts/open_web_app.sh https://www.youtube.com/"),
 	{ description = "Open YouTube" }
+)
+hl.bind(
+	mainMod .. " + C",
+	hl.dsp.exec_cmd(home .. "/.config/scripts/open_web_app.sh https://pocketcasts.com/new-releases"),
+	{ description = "Open Pocket Casts" }
 )
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("blueman-manager"), { description = "Open Bluetooth Manager" })
 

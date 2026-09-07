@@ -44,6 +44,8 @@ local function get_workspace_icon(win)
 		return "󰊫"
 	elseif cls:find("gemini", 1, true) or title:find("gemini", 1, true) then
 		return "󰧑"
+	elseif cls:find("pocketcasts", 1, true) or title:find("pocket casts", 1, true) or cls:find("pocketcasts.com", 1, true) then
+		return "󰦔"
 	end
 
 	for key, icon in pairs(ICON_MAP) do

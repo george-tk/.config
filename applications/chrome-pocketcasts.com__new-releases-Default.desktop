@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Pocket Casts
+Comment=Pocket Casts Web App
+Exec=sh -c '"$HOME/.config/scripts/open_web_app.sh https://pocketcasts.com/new-releases"'
+Icon=pocketcasts
+Terminal=false
+StartupWMClass=chrome-pocketcasts.com__new-releases-Default
+Categories=AudioVideo;Audio;Player;
