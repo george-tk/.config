@@ -78,7 +78,15 @@ window#waybar {
     background-color: transparent;
     transition: color 0.15s ease, opacity 0.15s ease, text-shadow 0.15s ease;
     opacity: 0.7;
-    font-size: 20px;
+    font-size: 22px;
+}
+
+/* Note: Workspaces are standardized on Material Design Icons (nf-md-* via workspaces.lua).
+ * Padding symmetry: 10px container padding + 4px button padding = 14px total edge buffer,
+ * matching #clock (14px) and #right-pill (14px). */
+#workspaces button label {
+    margin-left: -2px;
+    margin-right: 2px;
 }
 
 #workspaces button:first-child {
@@ -605,12 +613,16 @@ window#waybar.empty #window {
 
 /* -----------------------------------------------------
  * Unified Right Pill
+ * Design Standard:
+ * - Icons: JetBrainsMono Nerd Font standardized on Material Design (nf-md-*).
+ * - Padding Symmetry: 2px 14px matches #clock (14px) and #workspaces (10px + 4px button = 14px).
+ * - Module Spacing: 0px 6px margins create a 12px gap between icons matching workspace spacing.
  * ----------------------------------------------------- */
 
 #right-pill {
     background-color: rgba(30, 30, 46, 0.65);
     border-radius: 0px;
-    padding: 2px 10px;
+    padding: 2px 14px;
     margin: 3px 0px 3px 4px;
     border: 3px solid @surface0;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
@@ -626,10 +638,25 @@ window#waybar.empty #window {
     background-color: transparent;
     border: none;
     box-shadow: none;
-    margin: 0px 2px;
-    padding: 0px 6px;
+    margin: 0px 6px;
+    padding: 0px 4px;
     border-radius: 0px;
     color: @subtext1;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#right-pill #pulseaudio label,
+#right-pill #bluetooth label,
+#right-pill #network label,
+#right-pill #battery label,
+#right-pill #custom-exit label,
+#right-pill #hardware #custom-system {
+    min-width: 28px;
+    padding: 0px 4px;
+    margin: 0px;
+    font-size: 22px;
+    font-weight: 500;
 }
 
 #right-pill #pulseaudio:hover,
@@ -637,54 +664,223 @@ window#waybar.empty #window {
 #right-pill #bluetooth:hover,
 #right-pill #network:hover,
 #right-pill #battery:hover,
+#right-pill #custom-battery-peek:hover,
+#right-pill #custom-audio-peek:hover,
 #right-pill #custom-exit:hover {
     background-color: transparent;
     color: @text;
     border-radius: 0px;
 }
 
-#right-pill #pulseaudio.microphone {
+/* Note: Wi-Fi (nf-md-wifi) has a 29px ink width.
+ * - min-width: 32px prevents GTK allocation clipping.
+ * - margin-left: 2px with padding-left: 0px ensures edge buffer symmetry with powermenu.
+ * - margin-right: 9px maintains comfortable separation from Bluetooth.
+ * - custom-exit (powermenu): margin-right: 0px preserves the 14px right edge buffer. */
+#right-pill #network:first-child,
+#right-pill #network {
+    margin-left: 2px;
+    margin-right: 9px;
+    padding-left: 0px;
+}
+
+#right-pill #network label {
+    min-width: 32px;
+}
+
+#right-pill #custom-exit:last-child,
+#right-pill #custom-exit {
+    margin-right: 0px;
+}
+
+#right-pill #pulseaudio.microphone,
+#right-pill #pulseaudio.microphone label,
+#right-pill #pulseaudio.microphone:not(.source-muted),
+#right-pill #pulseaudio.microphone:not(.source-muted) label {
     background-color: transparent;
     border: none;
     box-shadow: none;
-    margin: 0px 2px;
-    padding: 0px 2px;
-    font-size: 20px;
+    margin: 0px;
+    padding: 0px;
+    font-size: 0px;
+    min-width: 0px;
 }
 
-#right-pill #network {
-    margin-right: 12px;
+/* Note: Muted microphone uses nf-md-microphone_off (󰍭).
+ * margin: 0px 4px 0px -2px bridges the audio drawer/peek gap, keeping it centered
+ * symmetrically between Speakers and Battery. */
+#right-pill #pulseaudio.microphone.source-muted {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0px 4px 0px -2px;
+    padding: 0px 4px;
+    border-radius: 0px;
+    color: @subtext0;
+    opacity: 0.35;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#right-pill #pulseaudio.microphone.source-muted label {
+    min-width: 28px;
+    padding: 0px 4px;
+    margin: 0px;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#right-pill #audio,
+#right-pill #power,
+#right-pill #hardware {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* Note: Hardware Bridge: Between group/power (battery drawer) and group/hardware,
+ * the drawer container introduces extra horizontal space.
+ * margin-left: -2px and margin-right: 2px balance the spacing between Battery,
+ * Hardware (󰍛 chip), and Powermenu (󰐥) across the right end of the pill. */
+#right-pill #hardware {
+    margin-left: -2px;
+    margin-right: 2px;
+}
+
+#right-pill #hardware #custom-system {
+    margin: 0px;
+    min-width: 28px;
+    padding: 0px 4px;
+    font-size: 22px;
+    font-weight: 500;
+    color: @subtext1;
+}
+
+#right-pill #pulseaudio.percentage,
+#right-pill #battery.percentage,
+#right-pill #pulseaudio#percentage,
+#right-pill #battery#percentage,
+#right-pill .audio-drawer,
+#right-pill .power-drawer,
+#right-pill #custom-battery-peek.visible,
+#right-pill #custom-battery-peek.hiding,
+#right-pill #custom-audio-peek.visible,
+#right-pill #custom-audio-peek.hiding,
+#right-pill .audio-drawer label,
+#right-pill .power-drawer label,
+#right-pill #pulseaudio label.percentage,
+#right-pill #battery label.percentage,
+#right-pill #custom-battery-peek.visible label,
+#right-pill #custom-battery-peek.hiding label,
+#right-pill #custom-audio-peek.visible label,
+#right-pill #custom-audio-peek.hiding label {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", FontAwesome;
+    font-size: 18px;
+    font-weight: 500;
+    min-width: 0px;
+    padding: 0px 4px 0px 0px;
+    margin: 0px;
+    color: @subtext1;
+}
+
+@keyframes peek-slide-in {
+    0% {
+        opacity: 0.0;
+        margin-left: -20px;
+    }
+    100% {
+        opacity: 1.0;
+        margin-left: 0px;
+    }
+}
+
+@keyframes peek-slide-out {
+    0% {
+        opacity: 1.0;
+        margin-left: 0px;
+    }
+    100% {
+        opacity: 0.0;
+        margin-left: -20px;
+    }
+}
+
+#right-pill #custom-battery-peek.visible,
+#right-pill #custom-audio-peek.visible {
+    animation-name: peek-slide-in;
+    animation-duration: 300ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+}
+
+#right-pill #custom-battery-peek.hiding,
+#right-pill #custom-audio-peek.hiding {
+    animation-name: peek-slide-out;
+    animation-duration: 250ms;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+#right-pill #custom-battery-peek.hidden,
+#right-pill #custom-battery-peek.hidden label,
+#right-pill #custom-audio-peek.hidden,
+#right-pill #custom-audio-peek.hidden label,
+#right-pill #custom-battery-peek:not(.visible):not(.hiding),
+#right-pill #custom-battery-peek:not(.visible):not(.hiding) label,
+#right-pill #custom-audio-peek:not(.visible):not(.hiding),
+#right-pill #custom-audio-peek:not(.visible):not(.hiding) label {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    min-width: 0px;
+    font-size: 0px;
 }
 
 #right-pill #battery.charging,
-#right-pill #battery.plugged {
+#right-pill #battery.plugged,
+#right-pill #custom-battery-peek .charging,
+#right-pill #custom-battery-peek .plugged,
+#right-pill #custom-battery-peek.charging,
+#right-pill #custom-battery-peek.plugged {
     color: @text;
 }
 
 /* Glowing indicators only for important/critical states (uniform pure neutral glow) */
-#right-pill #battery.warning,
-#right-pill #battery.critical {
+#right-pill #battery.high,
+#right-pill #pulseaudio.super-high,
+#right-pill #custom-battery-peek .high,
+#right-pill #custom-battery-peek.high,
+#right-pill #custom-audio-peek .super-high,
+#right-pill #custom-audio-peek.super-high {
     color: @text;
-    text-shadow: 0 0 8px rgba(205, 214, 244, 0.8);
+    background-color: transparent;
+    box-shadow: none;
+    text-shadow: 0 0 4px rgba(205, 214, 244, 0.8), 0 0 8px rgba(205, 214, 244, 0.6);
 }
 
-/* Faint styling when network, bluetooth, audio or mic is disabled / disconnected / off / muted */
+/* Faint styling when network, bluetooth, audio or mic is disabled / disconnected / off / muted, or battery warning */
 #right-pill #network.disconnected,
 #right-pill #network.disabled,
 #right-pill #bluetooth.off,
 #right-pill #bluetooth.disabled,
 #right-pill #bluetooth.no-controller,
 #right-pill #pulseaudio.muted,
-#right-pill #pulseaudio.microphone.source-muted {
+#right-pill #pulseaudio.super-low,
+#right-pill #pulseaudio.microphone.source-muted,
+#right-pill #battery.warning,
+#right-pill #custom-battery-peek .warning,
+#right-pill #custom-battery-peek.warning,
+#right-pill #custom-audio-peek .muted,
+#right-pill #custom-audio-peek.muted,
+#right-pill #custom-audio-peek .super-low,
+#right-pill #custom-audio-peek.super-low {
     color: @subtext0;
     opacity: 0.35;
     text-shadow: none;
 }
 
-#right-pill #pulseaudio.microphone.source-muted {
-    margin: 0px 2px;
-    padding: 0px 2px;
-}
 
 #right-pill #network.disconnected:hover,
 #right-pill #network.disabled:hover,
@@ -692,15 +888,41 @@ window#waybar.empty #window {
 #right-pill #bluetooth.disabled:hover,
 #right-pill #bluetooth.no-controller:hover,
 #right-pill #pulseaudio.muted:hover,
-#right-pill #pulseaudio.microphone.source-muted:hover {
+#right-pill #pulseaudio.super-low:hover,
+#right-pill #pulseaudio.microphone.source-muted:hover,
+#right-pill #battery.warning:hover,
+#right-pill #custom-battery-peek:hover,
+#right-pill #custom-audio-peek:hover {
     opacity: 0.8;
 }
 
-/* Override and disable red blinking background for critical battery in the right pill */
-#right-pill #battery.critical:not(.charging) {
+@keyframes battery-critical-pulse {
+    0% {
+        color: @subtext0;
+        opacity: 0.35;
+        text-shadow: none;
+    }
+    50% {
+        color: @text;
+        opacity: 1.0;
+        text-shadow: 0 0 4px rgba(205, 214, 244, 0.8), 0 0 8px rgba(205, 214, 244, 0.6);
+    }
+    100% {
+        color: @subtext0;
+        opacity: 0.35;
+        text-shadow: none;
+    }
+}
+
+/* Critical battery pulsation between faint and normal glowing in right pill */
+#right-pill #battery.critical,
+#right-pill #custom-battery-peek .critical,
+#right-pill #custom-battery-peek.critical {
     background-color: transparent;
-    color: @text;
-    text-shadow: 0 0 8px rgba(205, 214, 244, 0.8);
-    animation: none;
+    box-shadow: none;
+    animation-name: battery-critical-pulse;
+    animation-duration: 1.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
 }
 

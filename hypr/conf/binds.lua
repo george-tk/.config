@@ -145,6 +145,16 @@ hl.bind(mainMod .. " + SHIFT + down", hl.dsp.layout("resizedir down 0.01"), { de
 hl.bind(mainMod .. " + escape", hl.dsp.exec_cmd("hyprlock"), { description = "Lock Screen" })
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("wlogout -b 4"), { description = "Power Menu" })
 hl.bind(
+	mainMod .. " + ALT + B",
+	hl.dsp.exec_cmd(home .. "/.config/scripts/battery-peek.sh toggle"),
+	{ description = "Peek Battery Percentage" }
+)
+hl.bind(
+	mainMod .. " + ALT + A",
+	hl.dsp.exec_cmd(home .. "/.config/scripts/audio-peek.sh toggle"),
+	{ description = "Peek Audio Volume Percentage" }
+)
+hl.bind(
 	mainMod .. " + S",
 	hl.dsp.exec_cmd(home .. "/.config/scripts/screenshot.sh --region"),
 	{ description = "Screenshot (Region)" }
@@ -161,12 +171,12 @@ hl.bind(
 )
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+"),
+	hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"),
 	{ description = "Raise Volume" }
 )
 hl.bind(
 	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%-"),
+	hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"),
 	{ description = "Lower Volume" }
 )
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 10%+"), { description = "Raise Brightness" })

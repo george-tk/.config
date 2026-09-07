@@ -39,8 +39,7 @@ button {
 }
 
 button:focus,
-button:active,
-button:hover {
+button:active {
     color: @text;
 	border: 3px solid @surface0;
 	background-color: @surface0;

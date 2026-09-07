@@ -2,15 +2,15 @@
 -- See https://wiki.hypr.land/
 
 local ICON_MAP = {
-	kitty = "",
-	alacritty = "",
-	firefox = "",
-	["brave-browser"] = "",
-	["google-chrome"] = "",
+	kitty = "󰆍",
+	alacritty = "󰆍",
+	firefox = "󰈹",
+	["brave-browser"] = "󰊯",
+	["google-chrome"] = "󰊯",
 	youtube = "󰗃",
 	gmail = "󰊫",
 	gemini = "󰧑",
-	code = "",
+	code = "󰨞",
 	discord = "󰙯",
 	spotify = "󰓇",
 	steam = "󰓓",
@@ -18,17 +18,17 @@ local ICON_MAP = {
 	gamescope = "󰊴",
 	heroic = "󰊴",
 	lutris = "󰊴",
-	thunar = "",
-	nautilus = "",
-	["org.gnome.nautilus"] = "",
-	pavucontrol = "",
+	thunar = "󰉋",
+	nautilus = "󰉋",
+	["org.gnome.nautilus"] = "󰉋",
+	pavucontrol = "󰓃",
 	["blueman-manager"] = "󰂯",
 	neovim = ""
 }
 
 local function get_workspace_icon(win)
 	if not win then
-		return ""
+		return "󰄰"
 	end
 	local cls = (win.class or ""):lower()
 	local title = (win.title or ""):lower()
@@ -51,7 +51,7 @@ local function get_workspace_icon(win)
 			return icon
 		end
 	end
-	return ""
+	return "󰄰"
 end
 
 local last_ws_icons = {}

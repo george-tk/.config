@@ -7,6 +7,8 @@
 //  
 // by Stephan Raabe (2023) 
 // ----------------------------------------------------- 
+// Note: All module icons are standardized on Material Design Icons (nf-md-*)
+// in JetBrainsMono Nerd Font for consistent 24x24 optical centering and sizing.
 //
 {
     // Workspaces
@@ -40,7 +42,7 @@
     
     // Power Menu
     "custom/exit": {
-        "format": "",
+        "format": "󰐥",
         "tooltip-format": "Powermenu",
         "on-click": "wlogout -b 4",
         "tooltip": false
@@ -72,7 +74,7 @@
 
     // System
     "custom/system": {
-        "format": "",
+        "format": "󰍛",
         "tooltip": false
     },
 
@@ -119,7 +121,7 @@
     
   // Network
   "network": {
-    "format-wifi": "",
+    "format-wifi": "󰤨",
     "format-ethernet": "󰈀 {ifname}",
     "format-disconnected": "󰤮",
     "format-disabled": "󰤮",
@@ -132,35 +134,117 @@
     "on-click-right": "nm-connection-editor"
   },
 
-    // Battery
+    // Group Battery
+    "group/power": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "battery-drawer",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "battery",
+            "battery#percentage"
+        ]
+    },
+
+    // Battery (Icon only)
     "battery": {
         "states": {
+            "critical": 10,
             "warning": 20,
-            "critical": 10
+            "normal": 84,
+            "high": 105
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
-        "format-plugged": "󰂄 {capacity}%",
-        "format-alt": "{icon} {time}",
-        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+        "format": "{icon}",
+        "format-charging": "󰂄",
+        "format-plugged": "󰂄",
+        "format-alt": "{time}",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip": false
+    },
+
+    "battery#percentage": {
+        "states": {
+            "critical": 10,
+            "warning": 20,
+            "normal": 84,
+            "high": 105
+        },
+        "format": "{capacity}%",
+        "format-charging": "{capacity}%",
+        "format-plugged": "{capacity}%",
+        "format-alt": "{time}",
+        "tooltip": false
+    },
+
+    // Custom Battery Peek (Keybind triggered)
+    "custom/battery-peek": {
+        "exec": "~/.config/scripts/battery-peek.sh status",
+        "return-type": "json",
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "~/.config/scripts/battery-peek.sh toggle"
+    },
+
+    // Custom Audio Peek (Keybind triggered)
+    "custom/audio-peek": {
+        "exec": "~/.config/scripts/audio-peek.sh status",
+        "return-type": "json",
+        "signal": 9,
+        "tooltip": false,
+        "on-click": "~/.config/scripts/audio-peek.sh toggle"
+    },
+
+    // Group Audio
+    "group/audio": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "audio-drawer",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "pulseaudio",
+            "pulseaudio#percentage"
+        ]
     },
 
     // Pulseaudio
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-bluetooth": "{icon} {volume}%",
+        "states": {
+            "super-low": 12,
+            "low": 37,
+            "medium": 62,
+            "high": 85,
+            "super-high": 100
+        },
+        "format": "{icon}",
+        "format-bluetooth": "{icon}",
         "format-bluetooth-muted": "󰝟",
         "format-muted": "󰝟",
         "format-icons": {
             "headphone": "󰋋",
             "hands-free": "󰋎",
             "headset": "󰋎",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["󰕿", "󰖀", "󰕾"]
+            "phone": "󰏲",
+            "portable": "󰏲",
+            "car": "󰄋",
+            "default": ["󰕿", "󰕿", "󰖀", "󰕾", "󰕾"]
         },
-        "on-click": "pavucontrol"
+        "tooltip": false,
+        "on-click": "pavucontrol",
+        "max-volume": 100
+    },
+
+    "pulseaudio#percentage": {
+        "format": "{volume}%",
+        "format-bluetooth": "{volume}%",
+        "format-muted": "{volume}%",
+        "format-bluetooth-muted": "{volume}%",
+        "tooltip": false,
+        "on-click": "pavucontrol",
+        "max-volume": 100
     },
 
     // Microphone
@@ -170,7 +254,7 @@
         "format-bluetooth-muted": "{format_source}",
         "format-muted": "{format_source}",
         "format-source": "",
-        "format-source-muted": "",
+        "format-source-muted": "󰍭",
         "tooltip-format": "{source_desc} (Muted)",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 1%+",
@@ -230,9 +314,11 @@
         "modules": [
             "network",
             "bluetooth",
-            "pulseaudio",
+            "group/audio",
+            "custom/audio-peek",
             "pulseaudio#microphone",
-            "battery",
+            "group/power",
+            "custom/battery-peek",
             "group/hardware",
             "custom/exit"
         ]
