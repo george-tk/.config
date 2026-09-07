@@ -40,6 +40,7 @@ PACKAGES=(
     "bluez"
     "bluez-utils"
     "blueman"
+    "kernel-modules-hook"
     
     # Desktop Environment
     "hyprland"
@@ -103,6 +104,11 @@ PACKAGES=(
     # Development
     "nodejs"
     "npm"
+    "visual-studio-code-bin"
+    "docker"
+    "docker-compose"
+    "docker-buildx"
+    "postgresql"
 
     # Fonts
     "ttf-font-awesome"
@@ -132,7 +138,6 @@ PACKAGES=(
     "lib32-pipewire-jack"
     "lib32-libpulse"
     "openal"
-    "lib32-openal"
     "ttf-liberation"
     "wqy-zenhei"
     "gamemode"
@@ -258,6 +263,92 @@ setup_opencode() {
 }
 
 # ----------------------------------------------------------
+# 3d. Visual Studio Code Configuration
+# ----------------------------------------------------------
+setup_vscode() {
+    log_info "Configuring Visual Studio Code for user: $REAL_USER..."
+    
+    local code_user_dir="$REAL_HOME/.config/Code/User"
+    mkdir -p "$code_user_dir"
+
+    # If setup is executed from an external directory, sync configuration files
+    if [ "$CONFIG_DIR" != "$REAL_HOME/.config" ]; then
+        if [ -f "$CONFIG_DIR/Code/User/settings.json" ]; then
+            cp -f "$CONFIG_DIR/Code/User/settings.json" "$code_user_dir/settings.json"
+        fi
+        if [ -f "$CONFIG_DIR/Code/User/keybindings.json" ]; then
+            cp -f "$CONFIG_DIR/Code/User/keybindings.json" "$code_user_dir/keybindings.json"
+        fi
+        if [ -f "$CONFIG_DIR/Code/User/extensions.txt" ]; then
+            cp -f "$CONFIG_DIR/Code/User/extensions.txt" "$code_user_dir/extensions.txt"
+        fi
+        if [ -f "$CONFIG_DIR/Code/User/README.md" ]; then
+            cp -f "$CONFIG_DIR/Code/User/README.md" "$code_user_dir/README.md"
+        fi
+    fi
+
+    # Symlink config for Code - OSS only if code-oss is actually installed
+    if command -v code-oss &> /dev/null; then
+        local oss_user_dir="$REAL_HOME/.config/Code - OSS/User"
+        mkdir -p "$REAL_HOME/.config/Code - OSS"
+        sudo -u "$REAL_USER" -H ln -sf "$code_user_dir" "$oss_user_dir"
+    fi
+
+    # Pre-seed Chat view location, sidebar width (320px), and terminal panel height (214px)
+    local state_db="$code_user_dir/globalStorage/state.vscdb"
+    mkdir -p "$(dirname "$state_db")"
+    python3 -c "
+import sqlite3
+conn = sqlite3.connect('$state_db')
+c = conn.cursor()
+c.execute('CREATE TABLE IF NOT EXISTS ItemTable (key TEXT UNIQUE ON CONFLICT REPLACE, value BLOB)')
+c.execute('''INSERT OR REPLACE INTO ItemTable (key, value) VALUES (
+    \"views.customizations\",
+    '{\"viewContainerLocations\":{\"workbench.panel.chat\":0},\"viewLocations\":{},\"viewContainerBadgeEnablementStates\":{}}'
+)''')
+c.execute('INSERT OR REPLACE INTO ItemTable (key, value) VALUES (\"workbench.sideBar.size\", 320)')
+c.execute('INSERT OR REPLACE INTO ItemTable (key, value) VALUES (\"workbench.auxiliaryBar.size\", 320)')
+c.execute('INSERT OR REPLACE INTO ItemTable (key, value) VALUES (\"workbench.panel.size\", 214)')
+conn.commit()
+conn.close()
+" 2>/dev/null || true
+
+    # Ensure correct ownership of Code config directory
+    chown -R "$REAL_USER:$REAL_USER" "$REAL_HOME/.config/Code"
+    [ -d "$REAL_HOME/.config/Code - OSS" ] && chown -R "$REAL_USER:$REAL_USER" "$REAL_HOME/.config/Code - OSS"
+
+    # Detect code or code-oss executable
+    local code_bin=""
+    if command -v code &> /dev/null; then
+        code_bin="code"
+    elif command -v code-oss &> /dev/null; then
+        code_bin="code-oss"
+    fi
+
+    # Install extensions from extensions.txt
+    local extensions_file="$CONFIG_DIR/Code/User/extensions.txt"
+    if [ ! -f "$extensions_file" ]; then
+        extensions_file="$code_user_dir/extensions.txt"
+    fi
+
+    if [ -n "$code_bin" ] && [ -f "$extensions_file" ]; then
+        log_info "Installing Visual Studio Code extensions from $extensions_file..."
+        while IFS= read -r ext || [ -n "$ext" ]; do
+            # Trim whitespace and carriage returns
+            ext=$(echo "$ext" | tr -d '\r' | xargs)
+            # Skip comments and empty lines
+            [[ -z "$ext" || "$ext" =~ ^# ]] && continue
+
+            log_info "Installing extension: $ext"
+            sudo -u "$REAL_USER" -H "$code_bin" --install-extension "$ext" --force || log_warn "Failed to install extension: $ext"
+        done < "$extensions_file"
+        log_success "Visual Studio Code extensions installed."
+    elif [ -z "$code_bin" ]; then
+        log_warn "Visual Studio Code executable ('code') not found. Skipping extension installation."
+    fi
+}
+
+# ----------------------------------------------------------
 # 4. SDDM & System Configuration
 # ----------------------------------------------------------
 setup_sddm() {
@@ -344,6 +435,8 @@ enable_services() {
     systemctl enable bluetooth
     systemctl enable cronie
     systemctl enable systemd-timesyncd
+    systemctl enable docker
+    systemctl enable linux-modules-cleanup
 }
 
 # ----------------------------------------------------------
@@ -369,6 +462,16 @@ setup_gaming() {
     getent group gamemode >/dev/null 2>&1 || groupadd -r gamemode
     usermod -aG gamemode "$REAL_USER"
     log_success "User $REAL_USER added to gamemode group for CPU governor control."
+}
+
+# ----------------------------------------------------------
+# 6d. Docker Setup (User Permissions & Group)
+# ----------------------------------------------------------
+setup_docker() {
+    log_info "Configuring Docker permissions for user: $REAL_USER..."
+    getent group docker >/dev/null 2>&1 || groupadd -r docker
+    usermod -aG docker "$REAL_USER"
+    log_success "User $REAL_USER added to docker group."
 }
 
 # ----------------------------------------------------------
@@ -574,7 +677,8 @@ fix_permissions() {
         "$REAL_HOME/.local" \
         "$REAL_HOME/.cache" \
         "$REAL_HOME/.opencode" \
-        "$REAL_HOME/.npm-global" 2>/dev/null || true
+        "$REAL_HOME/.npm-global" \
+        "$REAL_HOME/.vscode" 2>/dev/null || true
 
     if [ -f "$REAL_HOME/.zshrc" ]; then
         chown "$REAL_USER:$REAL_USER" "$REAL_HOME/.zshrc"
@@ -640,12 +744,14 @@ fi
 setup_npm
 setup_antigravity
 setup_opencode
+setup_vscode
 setup_sddm
 setup_timezone
 setup_cron
 enable_services
 setup_clamshell
 setup_gaming
+setup_docker
 setup_gtk
 setup_thunar
 setup_shell

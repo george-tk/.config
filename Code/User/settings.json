@@ -1,0 +1,164 @@
+{
+    "workbench.sideBar.location": "right",
+    "workbench.activityBar.location": "top",
+    "workbench.colorTheme": "Catppuccin Mocha",
+    "catppuccin.accentColor": "pink",
+    "editor.lineNumbers": "relative",
+    "editor.minimap.enabled": false,
+    "editor.renderLineHighlight": "line",
+    "editor.cursorSurroundingLines": 6,
+    "workbench.editor.enablePreview": false,
+    "terminal.integrated.enablePersistentSessions": true,
+    "editor.formatOnSave": false,
+    
+  // we try to make semantic highlighting look good
+    "editor.semanticHighlighting.enabled": true,
+  // prevent VSCode from modifying the terminal colors
+    "terminal.integrated.minimumContrastRatio": 1,
+    "terminal.integrated.allowChords": true,
+    "terminal.integrated.commandsToSkipShell": [
+        "workbench.action.closePanel",
+        "workbench.action.terminal.focus",
+      "workbench.action.terminal.toggleTerminal",
+      "workbench.action.terminal.new",
+        "workbench.action.focusActiveEditorGroup",
+        "workbench.action.focusSideBar",
+        "workbench.action.toggleSidebarVisibility",
+      "workbench.action.togglePanel",
+        "workbench.action.navigateLeft",
+      "workbench.action.navigateDown",
+        "workbench.action.navigateUp",
+      "workbench.action.navigateRight",
+        "workbench.action.quickOpen",
+      "workbench.action.findInFiles",
+      "workbench.action.files.newUntitledFile",
+      "workbench.action.openRecent",
+      "workbench.action.reopenClosedEditor",
+      "workbench.action.closeActiveEditor",
+      "workbench.action.closeAllEditors",
+      "workbench.action.files.save",
+      "workbench.action.files.saveAll",
+      "workbench.action.splitEditor",
+      "workbench.action.splitEditorDown",
+      "workbench.action.toggleZenMode",
+      "workbench.view.explorer",
+      "workbench.view.search",
+      "workbench.view.scm",
+      "workbench.view.extension.gitlensInspect",
+      "workbench.view.extension.gitlens",
+      "workbench.view.extension.pgObjectExplorer",
+      "workbench.view.extension.containersView",
+      "workbench.view.extensions",
+      "workbench.action.chat.open",
+      "whichkey.show",
+      "workbench.action.openGlobalKeybindings",
+      "workbench.actions.view.problems",
+        "workbench.action.previousEditor",
+      "workbench.action.nextEditor",
+      "workbench.action.showCommands",
+      "workbench.action.terminal.splitActiveTab",
+      "workbench.action.terminal.kill",
+      "workbench.action.terminal.focusPreviousPane",
+      "workbench.action.terminal.focusNextPane",
+      "workbench.action.terminal.focusPrevious",
+      "workbench.action.terminal.focusNext",
+      "workbench.action.nextPanelView",
+      "workbench.action.previousPanelView",
+      "workbench.action.focusPanel",
+      "runCommands",
+      "workbench.action.nextSideBarView",
+      "workbench.action.previousSideBarView",
+      "workbench.action.decreaseViewWidth",
+      "workbench.action.increaseViewWidth",
+      "workbench.action.decreaseViewHeight",
+      "workbench.action.increaseViewHeight",
+      "workbench.action.evenEditorWidths",
+      "editor.action.quickFix",
+      "editor.action.rename",
+      "workbench.action.gotoSymbol",
+      "workbench.action.showAllSymbols",
+      "workbench.action.terminal.clear",
+      "workbench.action.terminal.scrollUpPage",
+      "workbench.action.terminal.scrollDownPage",
+      "workbench.action.terminal.focusFind",
+      "notifications.hideToasts"
+    ],
+  // make the window's titlebar use the workbench colors
+    "window.titleBarStyle": "custom",
+    "workbench.iconTheme": "catppuccin-mocha",
+    "vim.normalModeKeyBindings": [],
+
+    "vim.useSystemClipboard": true,
+    "vim.hlsearch": true,
+    // let VSCode's own bindings win for these instead of Vim swallowing them
+    "vim.handleKeys": {
+        "<C-f>": false,
+        "<C-p>": false,
+        "<C-`>": false,
+        "<C-tab>": false,
+        "<C-space>": false,
+        "<C-h>": false,
+        "<C-j>": false,
+        "<C-k>": false,
+        "<C-l>": false
+    },
+
+    // jj to escape insert mode without reaching for Esc
+    "vim.insertModeKeyBindings": [
+        { "before": ["j", "j"], "after": ["<Esc>"] }
+    ],
+
+    "vim.normalModeKeyBindingsNonRecursive": [
+        // ctrl+h/j/k/l pane navigation and toggling is handled globally in keybindings.json
+        // so it behaves identically from the editor, terminal and sidebar.
+
+        // code navigation
+        { "before": ["g", "d"], "commands": ["editor.action.revealDefinition"] },
+        { "before": ["g", "y"], "commands": ["editor.action.goToTypeDefinition"] },
+        { "before": ["g", "r"], "commands": ["editor.action.goToReferences"] },
+        { "before": ["g", "b"], "commands": ["workbench.action.navigateBack"] },
+        { "before": ["g", "n"], "commands": ["workbench.action.navigateForward"] },
+
+        // LSP hover & diagnostics
+        { "before": ["K"], "commands": ["editor.action.showHover"] },
+        { "before": ["]", "d"], "commands": ["editor.action.marker.next"] },
+        { "before": ["[", "d"], "commands": ["editor.action.marker.prev"] },
+
+        // Git change hunks
+        { "before": ["]", "c"], "commands": ["workbench.action.editor.nextChange"] },
+        { "before": ["[", "c"], "commands": ["workbench.action.editor.previousChange"] }
+    ],
+
+    // VSpaceCode / WhichKey visual bindings reflecting sidebar tools
+    "whichkey.bindingOverrides": [
+        { "keys": "e", "name": "File Explorer", "type": "command", "command": "workbench.view.explorer" },
+        { "keys": "b", "name": "PostgreSQL Database", "type": "command", "command": "workbench.view.extension.pgObjectExplorer" },
+        { "keys": "d", "name": "PostgreSQL Database", "type": "command", "command": "workbench.view.extension.pgObjectExplorer" },
+        { "keys": "c", "name": "Containers", "type": "command", "command": "workbench.view.extension.containersView" },
+        { "keys": "g", "name": "Source Control (Git)", "type": "command", "command": "workbench.view.scm" },
+        { "keys": "G", "name": "GitLens Inspect", "type": "command", "command": "workbench.view.extension.gitlensInspect" },
+        { "keys": "a", "name": "AI Chat", "type": "command", "command": "workbench.action.chat.open" },
+        { "keys": "x", "name": "Extensions", "type": "command", "command": "workbench.view.extensions" },
+        { "keys": "s", "name": "Search", "type": "command", "command": "workbench.view.search" },
+        { "keys": "f", "name": "Find Files", "type": "command", "command": "workbench.action.quickOpen" },
+        { "keys": "F", "name": "Find in Files", "type": "command", "command": "workbench.action.findInFiles" },
+        { "keys": "t", "name": "Toggle Terminal", "type": "command", "command": "workbench.action.terminal.toggleTerminal" },
+        { "keys": "/", "name": "Toggle Terminal", "type": "command", "command": "workbench.action.terminal.toggleTerminal" },
+        { "keys": "p", "name": "Toggle Bottom Panel", "type": "command", "command": "workbench.action.togglePanel" },
+        { "keys": "m", "name": "Problems View", "type": "command", "command": "workbench.actions.view.problems" },
+        { "keys": "r", "name": "Open Recent", "type": "command", "command": "workbench.action.openRecent" },
+        { "keys": "R", "name": "Rename Symbol", "type": "command", "command": "editor.action.rename" },
+        { "keys": "n", "name": "New File", "type": "command", "command": "workbench.action.files.newUntitledFile" },
+        { "keys": "v", "name": "Split Vertical", "type": "command", "command": "workbench.action.splitEditor" },
+        { "keys": "u", "name": "Reopen Closed Tab", "type": "command", "command": "workbench.action.reopenClosedEditor" },
+        { "keys": "z", "name": "Zen Mode", "type": "command", "command": "workbench.action.toggleZenMode" },
+        { "keys": "q", "name": "Close Active Tab", "type": "command", "command": "workbench.action.closeActiveEditor" },
+        { "keys": "w", "name": "Save File", "type": "command", "command": "workbench.action.files.save" },
+        { "keys": "=", "name": "Format Document", "type": "command", "command": "editor.action.formatDocument" },
+        { "keys": ".", "name": "Quick Fix / Code Action", "type": "command", "command": "editor.action.quickFix" },
+        { "keys": "o", "name": "Document Symbols", "type": "command", "command": "workbench.action.gotoSymbol" },
+        { "keys": "O", "name": "Workspace Symbols", "type": "command", "command": "workbench.action.showAllSymbols" },
+        { "keys": "l", "name": "Clear Terminal", "type": "command", "command": "workbench.action.terminal.clear" },
+        { "keys": "k", "name": "Keybindings / Cheatsheet", "type": "command", "command": "workbench.action.openGlobalKeybindings" }
+    ]
+}

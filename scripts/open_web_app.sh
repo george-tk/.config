@@ -35,30 +35,50 @@ case "$URL" in
     ;;
 esac
 
-# 2. Self-Healing Cache Flush (Optional: --clean or --refresh)
-if [ "$CLEAN_CACHE" = true ] && [ -n "$DOMAIN" ]; then
-  CACHE_BASE="$HOME/.config/google-chrome/Default/Service Worker/CacheStorage"
-  if [ -d "$CACHE_BASE" ]; then
-    for idx in "$CACHE_BASE"/*/index.txt; do
-      if [ -f "$idx" ] && grep -q "$DOMAIN" "$idx" 2>/dev/null; then
-        rm -rf "$(dirname "$idx")"
-      fi
-    done
+# Function to flush stale Service Worker cache for the target domain
+flush_domain_cache() {
+  if [ -n "$DOMAIN" ]; then
+    local cache_base="$HOME/.config/google-chrome/Default/Service Worker/CacheStorage"
+    if [ -d "$cache_base" ]; then
+      for idx in "$cache_base"/*/index.txt; do
+        if [ -f "$idx" ] && grep -q "$DOMAIN" "$idx" 2>/dev/null; then
+          rm -rf "$(dirname "$idx")"
+        fi
+      done
+    fi
   fi
+}
+
+# 2. Self-Healing Cache Flush (Explicit flag: --clean or --refresh)
+if [ "$CLEAN_CACHE" = true ]; then
+  flush_domain_cache
 fi
 
-# 3. Focus-or-Launch (Single-Instance Window Management)
-# If the app is already open, smoothly focus it instead of creating duplicates
+# 3. Focus-or-Launch (Single-Instance Window Management with Stale Window Recovery)
+# If the app is already open, focus it; if it is stuck on an unrendered splash screen, recover it.
 if [ "$CLEAN_CACHE" = false ] && [ -n "$DOMAIN" ] && command -v hyprctl &>/dev/null; then
-  WIN_ADDR=$(hyprctl clients -j 2>/dev/null | jq -r --arg dom "$DOMAIN" '
-    .[] | select(.class | contains($dom)) | .address
+  WIN_INFO=$(hyprctl clients -j 2>/dev/null | jq -r --arg dom "$DOMAIN" '
+    .[] | select(.class | contains($dom)) | "\(.address)\t\(.title)"
   ' | head -n 1)
 
-  if [ -n "$WIN_ADDR" ] && [ "$WIN_ADDR" != "null" ]; then
-    hyprctl dispatch "hl.dsp.focus({ window = \"address:$WIN_ADDR\" })" >/dev/null 2>&1
-    exit 0
+  if [ -n "$WIN_INFO" ] && [ "$WIN_INFO" != "null" ]; then
+    WIN_ADDR=$(echo "$WIN_INFO" | cut -f1)
+    WIN_TITLE=$(echo "$WIN_INFO" | cut -f2-)
+
+    # Detect stuck/frozen window (e.g. unrendered URL fallback "mail.google.com_/mail/u/0/" or empty title)
+    if [[ -z "$WIN_TITLE" || "$WIN_TITLE" =~ ^${DOMAIN}(/|_|$) || "$WIN_TITLE" == "about:blank" ]]; then
+      # Close the stuck window and flush stale service worker cache before relaunching
+      hyprctl dispatch "hl.dsp.window.close({ window = \"address:$WIN_ADDR\" })" >/dev/null 2>&1
+      sleep 0.3
+      flush_domain_cache
+    else
+      # Window is healthy and loaded; bring it into focus
+      hyprctl dispatch "hl.dsp.focus({ window = \"address:$WIN_ADDR\" })" >/dev/null 2>&1
+      exit 0
+    fi
   fi
 fi
 
-# 4. Launch in Google Chrome standalone app mode
-google-chrome-stable --disable-features=Vulkan --ozone-platform-hint=auto --app="$URL" >/dev/null 2>&1 &
+# 4. Launch in Google Chrome standalone app mode detached from caller shell
+nohup google-chrome-stable --disable-features=Vulkan --ozone-platform-hint=auto --app="$URL" >/dev/null 2>&1 &
+disown

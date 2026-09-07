@@ -23,3 +23,14 @@ Thunar/*
 
 # Any large binary files that might have snuck in
 # wallpapers/ is fine since you want those.
+
+# Visual Studio Code (track user config only, ignore runtime cache & workspace data)
+Code/*
+!Code/User/
+Code/User/*
+!Code/User/settings.json
+!Code/User/keybindings.json
+!Code/User/extensions.txt
+!Code/User/README.md
+Code - OSS/
+vscode

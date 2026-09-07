@@ -22,6 +22,7 @@ This repository contains my personal dotfiles, scripts, and automated installer 
   - [4. Automated Wallpaper Rotation](#4-automated-wallpaper-rotation)
   - [5. Window Switcher & Focus Logic](#5-window-switcher-window_switcherpy)
   - [6. Google Chrome Web Apps (PWAs)](#6-google-chrome-web-apps-pwas)
+  - [7. Visual Studio Code Configuration](#7-visual-studio-code-configuration)
 - [📂 Utility Scripts Index](#-utility-scripts-index)
 - [🛠️ Guide: Adding Custom Applications](#-guide-adding-custom-applications)
 - [🚨 Troubleshooting](#-troubleshooting)
@@ -97,7 +98,7 @@ This setup is fully configured and optimized for Steam gaming on Arch Linux with
 ### 1. Drivers & Compatibility Suite
 The automated [setup.sh](file:///home/georgek/.config/scripts/setup.sh) configures all graphics drivers, 32-bit multilib libraries, and gaming daemons:
 * **Vulkan & GPU Drivers:** `vulkan-intel`, `lib32-vulkan-intel`, `mesa`, `lib32-mesa`, `intel-media-driver` (64-bit hardware video acceleration).
-* **Audio & Compatibility:** `lib32-pipewire`, `lib32-pipewire-jack`, `lib32-libpulse`, `openal`, `lib32-openal` (3D positional audio for native Linux games).
+* **Audio & Compatibility:** `lib32-pipewire`, `lib32-pipewire-jack`, `lib32-libpulse`, `openal` (3D positional audio for Linux games).
 * **Performance Daemons & Runners:**
   * **GameMode (`gamemode`, `lib32-gamemode`):** Automatic CPU governor switching to `performance`. Setup script adds your user to the `gamemode` group.
   * **MangoHud (`mangohud`, `lib32-mangohud`):** On-screen HUD for FPS, frame times, CPU/GPU utilization, and thermals.
@@ -208,6 +209,13 @@ To set launch options: Right-click any game in Steam $\rightarrow$ **Properties.
   - Chrome generates domain window classes (e.g. `chrome-mail.google.com__-Default`).
   - Waybar icons are assigned in [workspace_names.py](file:///home/georgek/.config/scripts/workspace_names.py).
   - Rofi switcher names/icons are mapped in [window_switcher.py](file:///home/georgek/.config/scripts/window_switcher.py).
+
+### 7. Visual Studio Code Configuration
+* **Config Directory:** `~/.config/Code/User/`.
+* **Theme & Style:** Catppuccin Mocha with Pink accent, Catppuccin icons, and custom titlebar.
+* **Keybindings Architecture:** Directional navigation (<kbd>Ctrl</kbd>+<kbd>H/J/K/L</kbd>), list tree Vim keys, and a dedicated `<Ctrl+Tab>` command layer.
+* **Guide & Reference:** Detailed documentation available in [README.md](file:///home/georgek/.config/Code/User/README.md).
+* **Automated Installer:** Handled seamlessly via `setup_vscode` in [setup.sh](file:///home/georgek/.config/scripts/setup.sh).
 
 ---
 

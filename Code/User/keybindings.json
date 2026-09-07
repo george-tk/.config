@@ -1,0 +1,182 @@
+[
+    // ---- Directional navigation. Later rules override earlier ones, so the generic
+    //      editor-group moves come first and the terminal/sidebar cases refine them.
+    //      Sidebar lives on the RIGHT, panel/terminal at the BOTTOM. ----
+
+    // ctrl+h => move left (towards the editor when coming from the sidebar)
+    { "key": "ctrl+h", "command": "workbench.action.navigateLeft", "when": "editorFocus && !sideBarFocus && !terminalFocus && !panelFocus" },
+    { "key": "ctrl+h", "command": "workbench.action.focusActiveEditorGroup", "when": "sideBarFocus" },
+    { "key": "ctrl+h", "command": "workbench.action.focusActiveEditorGroup", "when": "terminalFocus" },
+    { "key": "ctrl+h", "command": "workbench.action.focusActiveEditorGroup", "when": "panelFocus && !terminalFocus" },
+    { "key": "ctrl+h", "command": "workbench.action.terminal.focusPreviousPane", "when": "terminalFocus" },
+
+    // ctrl+k => move up (out of the bottom panel, back into the editor)
+    { "key": "ctrl+k", "command": "workbench.action.navigateUp" },
+    { "key": "ctrl+k", "command": "workbench.action.focusActiveEditorGroup", "when": "terminalFocus" },
+    { "key": "ctrl+k", "command": "workbench.action.focusActiveEditorGroup", "when": "panelFocus && !terminalFocus" },
+    { "key": "ctrl+k", "command": "workbench.action.focusActiveEditorGroup", "when": "sideBarFocus" },
+
+    // ctrl+j => focus bottom panel (preserves active tab: query, output, problems, or terminal);
+    //           press again from inside the panel to close it
+    { "key": "ctrl+j", "command": "workbench.action.focusPanel" },
+    { "key": "ctrl+j", "command": "workbench.action.closePanel", "when": "panelFocus || terminalFocus" },
+
+    // In Quick Open / Command Palette, ctrl+j/k move through the list items
+    { "key": "ctrl+j", "command": "workbench.action.quickOpenSelectNext", "when": "inQuickOpen" },
+    { "key": "ctrl+k", "command": "workbench.action.quickOpenSelectPrevious", "when": "inQuickOpen" },
+
+    // ctrl+l => move right through editor splits, then into the sidebar
+    // (no "editorFocus" requirement: an empty editor group has no focused widget,
+    //  so editorFocus is false there too - these must fire whenever the other
+    //  areas simply don't have focus)
+    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "!sideBarFocus && !terminalFocus && !panelFocus" },
+    { "key": "ctrl+l", "command": "workbench.action.focusSideBar", "when": "activeEditorGroupLast && !sideBarFocus && !terminalFocus && !panelFocus" },
+    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "terminalFocus" },
+    { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "panelFocus && !terminalFocus" },
+    { "key": "ctrl+l", "command": "workbench.action.toggleSidebarVisibility", "when": "sideBarFocus" },
+    { "key": "ctrl+l", "command": "workbench.action.terminal.focusNextPane", "when": "terminalFocus" },
+
+    // ---- Jump straight to / from the terminal without the mouse ----
+    { "key": "ctrl+`", "command": "workbench.action.terminal.toggleTerminal" },
+
+    // ---- Escape handlers ----
+    { "key": "escape", "command": "notifications.hideToasts", "when": "notificationToastsVisible" },
+    { "key": "escape", "command": "workbench.action.focusActiveEditorGroup", "when": "sideBarFocus" },
+
+    // ---- Vim-like j/k/h/l movement inside any focusable list/tree
+    //      (Explorer, Quick Open, Search results, Extensions list, etc.) ----
+    { "key": "j", "command": "list.focusDown", "when": "listFocus && !inputFocus" },
+    { "key": "k", "command": "list.focusUp", "when": "listFocus && !inputFocus" },
+    { "key": "h", "command": "list.collapse", "when": "listFocus && !inputFocus" },
+    { "key": "l", "command": "list.select", "when": "listFocus && !inputFocus" },
+    { "key": "o", "command": "list.select", "when": "listFocus && !inputFocus" },
+    { "key": "g g", "command": "list.focusFirst", "when": "listFocus && !inputFocus" },
+    { "key": "shift+g", "command": "list.focusLast", "when": "listFocus && !inputFocus" },
+
+    // ---- File Explorer CRUD operations (Neovim / Oil style) ----
+    { "key": "a", "command": "explorer.newFile", "when": "filesExplorerFocus && !inputFocus" },
+    { "key": "shift+a", "command": "explorer.newFolder", "when": "filesExplorerFocus && !inputFocus" },
+    { "key": "r", "command": "renameFile", "when": "filesExplorerFocus && !inputFocus" },
+    { "key": "d", "command": "deleteFile", "when": "filesExplorerFocus && !inputFocus" },
+    { "key": "y", "command": "filesExplorer.copy", "when": "filesExplorerFocus && !inputFocus" },
+    { "key": "x", "command": "filesExplorer.cut", "when": "filesExplorerFocus && !inputFocus" },
+    { "key": "p", "command": "filesExplorer.paste", "when": "filesExplorerFocus && !inputFocus" },
+
+    // ---- Universal Leader Layer (<Ctrl+Space>): Global across Editor, Terminal, & Sidebar ----
+    // To bind a new extension: 1) add { "key": "ctrl+space <letter>", "command": "<id>" } here,
+    // 2) ensure "<id>" is in terminal.integrated.commandsToSkipShell in settings.json.
+    { "key": "ctrl+space f", "command": "workbench.action.quickOpen" },
+    { "key": "ctrl+space shift+f", "command": "workbench.action.findInFiles" },
+    { "key": "ctrl+space =", "command": "editor.action.formatDocument", "when": "editorTextFocus && !editorReadonly" },
+    { "key": "ctrl+space n", "command": "workbench.action.files.newUntitledFile" },
+    { "key": "ctrl+space r", "command": "workbench.action.openRecent" },
+    { "key": "ctrl+space u", "command": "workbench.action.reopenClosedEditor", "when": "editorFocus" },
+    { "key": "ctrl+space .", "command": "editor.action.quickFix" },
+    { "key": "ctrl+space shift+r", "command": "editor.action.rename", "when": "editorHasRenameProvider && editorTextFocus && !editorReadonly" },
+    { "key": "ctrl+space o", "command": "workbench.action.gotoSymbol" },
+    { "key": "ctrl+space shift+o", "command": "workbench.action.showAllSymbols" },
+
+    { "key": "ctrl+space q", "command": "workbench.action.closeActiveEditor", "when": "editorFocus && !terminalFocus" },
+    { "key": "ctrl+space shift+q", "command": "workbench.action.closeAllEditors", "when": "editorFocus" },
+    { "key": "ctrl+space w", "command": "workbench.action.files.save", "when": "editorFocus" },
+    { "key": "ctrl+space shift+w", "command": "workbench.action.files.saveAll", "when": "editorFocus" },
+
+    { "key": "ctrl+space v", "command": "workbench.action.splitEditor", "when": "editorFocus && !terminalFocus && !panelFocus && !sideBarFocus" },
+    { "key": "ctrl+space shift+v", "command": "workbench.action.splitEditorDown", "when": "editorFocus" },
+    { "key": "ctrl+space z", "command": "workbench.action.toggleZenMode" },
+
+    // Sidebar extensions & views (active extensions only)
+    { "key": "ctrl+space e", "command": "workbench.view.explorer" },
+    { "key": "ctrl+space s", "command": "workbench.view.search" },
+    { "key": "ctrl+space g", "command": "workbench.view.scm" },
+    { "key": "ctrl+space shift+g", "command": "workbench.view.extension.gitlensInspect" },
+    { "key": "ctrl+space b", "command": "workbench.view.extension.pgObjectExplorer" },
+    { "key": "ctrl+space d", "command": "workbench.view.extension.pgObjectExplorer" },
+    { "key": "ctrl+space c", "command": "workbench.view.extension.containersView" },
+    { "key": "ctrl+space x", "command": "workbench.view.extensions" },
+    { "key": "ctrl+space a", "command": "workbench.action.chat.open" },
+    { "key": "ctrl+space shift+a", "command": "inlineChat.start", "when": "editorTextFocus && !editorReadonly" },
+    { "key": "ctrl+space m", "command": "workbench.actions.view.problems" },
+
+    // Terminal & Panel toggles
+    { "key": "ctrl+space t", "command": "workbench.action.terminal.toggleTerminal" },
+    { "key": "ctrl+space /", "command": "workbench.action.terminal.toggleTerminal" },
+    { "key": "ctrl+space shift+t", "command": "workbench.action.terminal.new" },
+    { "key": "ctrl+space p", "command": "workbench.action.togglePanel" },
+    { "key": "ctrl+space shift+b", "command": "workbench.action.toggleSidebarVisibility" },
+    { "key": "ctrl+space \\", "command": "workbench.action.toggleSidebarVisibility" },
+
+    // WhichKey popup & Keybinding guide
+    { "key": "ctrl+space space", "command": "whichkey.show" },
+    { "key": "ctrl+space ?", "command": "whichkey.show" },
+    { "key": "ctrl+space k", "command": "workbench.action.openGlobalKeybindings", "args": "ctrl+space", "when": "!terminalFocus" },
+
+    // Terminal split & pane management (active when terminal is focused)
+    { "key": "ctrl+space v", "command": "workbench.action.terminal.splitActiveTab", "when": "terminalFocus" },
+    { "key": "ctrl+space shift+v", "command": "workbench.action.terminal.splitActiveTab", "when": "terminalFocus" },
+    { "key": "ctrl+space q", "command": "workbench.action.terminal.kill", "when": "terminalFocus" },
+    { "key": "ctrl+space k", "command": "workbench.action.terminal.focusPreviousPane", "when": "terminalFocus" },
+    { "key": "ctrl+space j", "command": "workbench.action.terminal.focusNextPane", "when": "terminalFocus" },
+    { "key": "ctrl+space [", "command": "workbench.action.terminal.focusPrevious", "when": "terminalFocus" },
+    { "key": "ctrl+space ]", "command": "workbench.action.terminal.focusNext", "when": "terminalFocus" },
+    { "key": "ctrl+space l", "command": "workbench.action.terminal.clear", "when": "terminalFocus" },
+
+    // Terminal scrollback & in-terminal search (no mouse required)
+    { "key": "ctrl+shift+u", "command": "workbench.action.terminal.scrollUpPage", "when": "terminalFocus" },
+    { "key": "ctrl+shift+d", "command": "workbench.action.terminal.scrollDownPage", "when": "terminalFocus" },
+    { "key": "alt+pageup", "command": "workbench.action.terminal.scrollUpPage", "when": "terminalFocus" },
+    { "key": "alt+pagedown", "command": "workbench.action.terminal.scrollDownPage", "when": "terminalFocus" },
+    { "key": "ctrl+shift+f", "command": "workbench.action.terminal.focusFind", "when": "terminalFocus" },
+
+    // ---- Dynamic Split & Panel Resizing (Alt + H/J/K/L & Ctrl+W =) ----
+    { "key": "alt+h", "command": "workbench.action.decreaseViewWidth" },
+    { "key": "alt+l", "command": "workbench.action.increaseViewWidth" },
+    { "key": "alt+j", "command": "workbench.action.increaseViewHeight" },
+    { "key": "alt+k", "command": "workbench.action.decreaseViewHeight" },
+    { "key": "ctrl+w =", "command": "workbench.action.evenEditorWidths" },
+
+    // ---- Contextual Tab & Extension Cycling via Ctrl+Space Tab / Ctrl+Space Shift+Tab ----
+    // 1. In Right Sidebar: cycle through extension views (Explorer, Search, SCM, GitLens, PostgreSQL, Containers, Extensions)
+    {
+        "key": "ctrl+space tab",
+        "command": "runCommands",
+        "args": { "commands": ["workbench.action.nextSideBarView", "workbench.action.focusSideBar"] },
+        "when": "sideBarFocus"
+    },
+    {
+        "key": "ctrl+space shift+tab",
+        "command": "runCommands",
+        "args": { "commands": ["workbench.action.previousSideBarView", "workbench.action.focusSideBar"] },
+        "when": "sideBarFocus"
+    },
+
+    // 2. In Bottom Panel / Terminal: cycle through panel views (Terminal, Problems, Output, Debug, Query Results)
+    {
+        "key": "ctrl+space tab",
+        "command": "runCommands",
+        "args": { "commands": ["workbench.action.nextPanelView", "workbench.action.focusPanel"] },
+        "when": "panelFocus || terminalFocus"
+    },
+    {
+        "key": "ctrl+space shift+tab",
+        "command": "runCommands",
+        "args": { "commands": ["workbench.action.previousPanelView", "workbench.action.focusPanel"] },
+        "when": "panelFocus || terminalFocus"
+    },
+
+    // 3. In Editor / Global: cycle open editor tabs
+    {
+        "key": "ctrl+space tab",
+        "command": "workbench.action.nextEditor",
+        "when": "!sideBarFocus && !panelFocus && !terminalFocus"
+    },
+    {
+        "key": "ctrl+space shift+tab",
+        "command": "workbench.action.previousEditor",
+        "when": "!sideBarFocus && !panelFocus && !terminalFocus"
+    },
+
+    // ---- Keep the default quick access keys too ----
+    { "key": "ctrl+p", "command": "workbench.action.quickOpen" },
+    { "key": "ctrl+shift+p", "command": "workbench.action.showCommands" }
+]
