@@ -22,6 +22,14 @@ hl.window_rule({
     immediate = true,
 })
 
+-- Picture-in-Picture: Distinct Catppuccin Peach accent border (Hyprland 0.57.0+)
+hl.window_rule({
+    match = { title = "^(Picture-in-Picture)$" },
+    float = true,
+    pin = true,
+    border_color = colors.peach,
+})
+
 -- Rofi: Handled by animations.conf and waybar_sync script
 -- No special rules needed here currently
 

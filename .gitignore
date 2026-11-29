@@ -10,6 +10,8 @@ systemd/
 # Temporary/Cache Files
 *.log
 *.bak
+__pycache__/
+*.pyc
 package-lock.json
 node_modules/
 

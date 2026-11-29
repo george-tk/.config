@@ -4,10 +4,10 @@
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
 export PATH=$PATH:/usr/local/bin:/usr/bin
 
-# 2. Logging
+# 2. Logging (keep latest run only so log does not grow forever)
 mkdir -p "$HOME/.cache"
 LOG_FILE="$HOME/.cache/rotate_wallpaper.log"
-exec > >(tee -a "$LOG_FILE" 2>&1)
+exec > >(tee "$LOG_FILE" 2>&1)
 echo "--- Starting wallpaper rotation at $(date) ---"
 
 # 3. WAIT logic - The Race Condition Fix

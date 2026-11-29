@@ -1,14 +1,4 @@
-/*
- * __        __          _                  ____  _         _       
- * \ \      / /_ _ _   _| |__   __ _ _ __  / ___|| |_ _   _| | ___  
- *  \ \ /\ / / _` | | | | '_ \ / _` | '__| \___ \| __| | | | |/ _ \ 
- *   \ V  V / (_| | |_| | |_) | (_| | |     ___) | |_| |_| | |  __/ 
- *    \_/\_/ \__,_|\__, |_.__/ \__,_|_|    |____/ \__|\__, |_|\___| 
- *                 |___/                              |___/         
- *  
- * by Stephan Raabe (2024) 
- * ----------------------------------------------------- 
-*/
+/* Waybar Style (Catppuccin Mocha) */
 
 @define-color base #1E1E2E;
 @define-color mantle #181825;
@@ -37,11 +27,7 @@
 @define-color flamingo #F2CDCD;
 @define-color rosewater #F5E0DC;
 
-/* -----------------------------------------------------
- * General 
- * ----------------------------------------------------- */
-
- * {
+* {
     font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", FontAwesome;
     border: none;
     border-radius: 0px;
@@ -56,9 +42,7 @@ window#waybar {
     transition-duration: .5s;
 }
 
-/* -----------------------------------------------------
- * Workspaces
- * ----------------------------------------------------- */
+/* Workspaces */
 
 #workspaces {
     background-color: rgba(30, 30, 46, 0.65);
@@ -81,9 +65,8 @@ window#waybar {
     font-size: 22px;
 }
 
-/* Note: Workspaces are standardized on Material Design Icons (nf-md-* via workspaces.lua).
- * Padding symmetry: 10px container padding + 4px button padding = 14px total edge buffer,
- * matching #clock (14px) and #right-pill (14px). */
+/* Workspaces are standardized on Material Design Icons (nf-md-* via workspaces.lua).
+ * 10px container padding + 4px button padding = 14px total edge buffer, matching #clock and #right-pill. */
 #workspaces button label {
     margin-left: -2px;
     margin-right: 2px;
@@ -117,12 +100,15 @@ window#waybar {
     opacity: 1.0;
 }
 
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
 
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
 
-
-/* -----------------------------------------------------
- * Tooltips
- * ----------------------------------------------------- */
+/* Tooltips */
 
 tooltip {
     border-radius: 0px;
@@ -137,294 +123,7 @@ tooltip label {
     color: @text;
 }
 
-/* -----------------------------------------------------
- * Window
- * ----------------------------------------------------- */
-
-#window {
-    margin: 0px 15px 0px 0px;
-    padding: 0px 10px;
-    border-radius: 0px;
-    color: @text;
-    font-size: 20px;
-    font-weight:normal;
-    opacity:1.0;
-}
-
-window#waybar.empty #window {
-    background-color:transparent;
-}
-
-/* -----------------------------------------------------
- * Taskbar
- * ----------------------------------------------------- */
-
-#taskbar {
-    background: @surface0;
-    margin: 3px 15px 3px 0px;
-    padding:0px;
-    border-radius: 0px;
-    font-weight: normal;
-    font-style: normal;
-    opacity:1.0;
-    border: 3px solid @surface0;
-}
-
-#taskbar button {
-    margin:0;
-    border-radius: 0px;
-    padding: 0px 5px 0px 5px;
-}
-
-#taskbar.empty {
-    background:transparent;
-    border:0;
-    padding:0;
-    margin:0;
-}
-
-/* -----------------------------------------------------
- * Modules
- * ----------------------------------------------------- */
-
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
-}
-
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
-}
-
-/* -----------------------------------------------------
- * Custom Quicklinks
- * ----------------------------------------------------- */
-
-#custom-brave,
-#custom-browser,
-#custom-keybindings,
-#custom-outlook,
-#custom-filemanager,
-#custom-teams,
-#custom-chatgpt,
-#custom-calculator,
-#custom-windowsvm,
-#custom-cliphist,
-#custom-settings,
-#custom-wallpaper,
-#custom-system,
-#custom-hyprshade,
-#custom-hypridle,
-#custom-tools,
-#custom-quicklink1,
-#custom-quicklink2,
-#custom-quicklink3,
-#custom-quicklink4,
-#custom-quicklink5,
-#custom-quicklink6,
-#custom-quicklink7,
-#custom-quicklink8,
-#custom-quicklink9,
-#custom-quicklink10,
-#custom-quicklink_chromium,
-#custom-quicklink_edge,
-#custom-quicklink_firefox,
-#custom-quicklink_browser,
-#custom-quicklink_filemanager,
-#custom-quicklink_email,
-#custom-quicklink_thunderbird,
-#custom-quicklink_calculator,
-#custom-waybarthemes {
-    margin-right: 10px;
-    font-size: 20px;
-    font-weight: bold;
-    opacity: 1.0;
-    color: @text;
-}
-
-#custom-quicklink1,
-#custom-quicklink2,
-#custom-quicklink3,
-#custom-quicklink4,
-#custom-quicklink5,
-#custom-quicklink6,
-#custom-quicklink7,
-#custom-quicklink8,
-#custom-quicklink9,
-#custom-quicklink10 {
-    margin-right: 10px;
-}
-
-#custom-tools {
-    margin-right:12px;
-}
-
-#custom-hypridle.active {
-    color: @green;
-}
-
-#custom-hypridle.notactive {
-    color: @red;
-}
-
-#custom-ml4w-welcome {
-    margin-right: 12px;
-    background-image: url("../assets/ml4w-icon.svg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    padding-right: 20px;
-}
-
-#custom-chatgpt {
-    margin-right: 16px;
-    background-image: url("../assets/openai.svg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    padding-right: 18px;
-    opacity: 0.8;
-}
-
-/* -----------------------------------------------------
- * Idle Inhibator
- * ----------------------------------------------------- */
-
-#idle_inhibitor {
-    margin-right: 15px;
-    font-size: 22px;
-    font-weight: bold;
-    opacity: 0.8;
-    color: @text;
-}
-
-#idle_inhibitor.activated {
-    margin-right: 15px;
-    font-size: 20px;
-    font-weight: bold;
-    opacity: 0.8;
-    color: @red;
-}
-
-/* -----------------------------------------------------
- * Custom Modules
- * ----------------------------------------------------- */
-
-#custom-appmenu {
-    background-color: transparent;
-    font-size: 18px;
-    color: @text;
-    border-radius: 0px;
-    padding: 2px 10px 2px 10px; /* Changed to symmetrical vertical padding */
-    margin: 2px 17px 2px 0px;
-    opacity:1.0;
-    border:3px solid @surface0;
-}
-
-/* -----------------------------------------------------
- * Custom Notification
- * ----------------------------------------------------- */
-
- #custom-notification {
-    margin: 0px 13px 0px 0px;
-    padding:0px;
-    font-size:20px;
-    color: @text;
-    opacity: 0.8;
-}
-
-
-
-/* -----------------------------------------------------
- * Custom Exit
- * ----------------------------------------------------- */
-
-#custom-exit {
-    background-color: @mantle;
-    font-size: 22px;
-    color: @red;
-    border-radius: 0px;
-    padding: 2px 14px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-}
-
-#custom-exit:hover {
-    color: @text;
-}
-
-/* -----------------------------------------------------
- * Custom Updates
- * ----------------------------------------------------- */
-
-#custom-updates {
-    background-color: transparent;
-    font-size: 20px;
-    color: @text;
-    border-radius: 0px;
-    padding: 0px 10px;
-    margin: 0px;
-    opacity:1.0;
-}
-
-#custom-updates.green {
-    color: @green;
-}
-
-#custom-updates.yellow {
-    background-color: @peach;
-    color: @base;
-}
-
-#custom-updates.red {
-    background-color: @red;
-    color: @base;
-}
-
-/* -----------------------------------------------------
- * Hardware Group
- * ----------------------------------------------------- */
-
-#hardware {
-    background-color: @mantle;
-    border-radius: 0px;
-    padding: 2px 10px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-}
-
-#hardware #custom-system {
-    color: @subtext1;
-}
-
-#disk, #memory, #cpu, #language {
-    margin: 0px 4px;
-    padding: 0px 4px;
-    font-size: 18px;
-    color: @subtext1;
-    font-weight: 500;
-}
-
-#language {
-    margin-right: 4px;
-}
-
-/* -----------------------------------------------------
- * Power Profiles Daemon
- * ----------------------------------------------------- */
-
-#power-profiles-daemon {
-    margin: 0px 13px 0px 0px;
-    padding:0px;
-    font-size:16px;
-    color:@text;
-}
-
-/* -----------------------------------------------------
- * Clock
- * ----------------------------------------------------- */
+/* Clock & MPRIS */
 
 #clock {
     background-color: rgba(30, 30, 46, 0.65);
@@ -451,173 +150,24 @@ window#waybar.empty #window {
     transition: all 0.3s ease;
 }
 
-/* -----------------------------------------------------
- * Backlight
- * ----------------------------------------------------- */
+/* Hardware Drawer Items */
 
-#backlight {
-    background-color: transparent;
-    font-size: 20px;
-    color: @text;
-    border-radius: 0px;
-    padding: 0px 10px;
-    margin: 0px;
-    opacity:1.0;
+#disk, #memory, #cpu, #language {
+    margin: 0px 4px;
+    padding: 0px 4px;
+    font-size: 18px;
+    color: @subtext1;
+    font-weight: 500;
 }
 
-/* -----------------------------------------------------
- * Pulseaudio
- * ----------------------------------------------------- */
-
-#pulseaudio {
-    background-color: @mantle;
-    font-size: 20px;
-    color: @blue;
-    border-radius: 0px;
-    padding: 2px 14px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
+#language {
+    margin-right: 4px;
 }
 
-#pulseaudio:hover {
-    color: @text;
-}
-
-#pulseaudio.muted,
-#network.disconnected,
-#network.disabled {
-    color: @red;
-}
-
-#battery.warning {
-	color: @red;
-}
-
-/* -----------------------------------------------------
- * Network
- * ----------------------------------------------------- */
-
-#network {
-    background-color: @mantle;
-    font-size: 20px;
-    color: @teal;
-    border-radius: 0px;
-    padding: 2px 14px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-}
-
-#network:hover {
-    color: @text;
-}
-
-#network.ethernet {
-    background-color: transparent;
-    color: @text;
-}
-
-#network.wifi {
-    background-color: transparent;
-    color: @text;
-}
-
-/* -----------------------------------------------------
- * Bluetooth
- * ----------------------------------------------------- */
-
-#bluetooth, #bluetooth.on, #bluetooth.connected {
-    background-color: @mantle;
-    font-size: 20px;
-    color: @sapphire;
-    border-radius: 0px;
-    padding: 2px 14px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-}
-
-#bluetooth.off, #bluetooth.disabled {
-    color: @red;
-}
-
-#bluetooth:hover {
-    color: @text;
-}
-
-/* -----------------------------------------------------
- * Battery
- * ----------------------------------------------------- */
-
-#battery {
-    background-color: @mantle;
-    font-size: 20px;
-    color: @green;
-    border-radius: 0px;
-    padding: 2px 14px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-}
-
-#battery.charging, #battery.plugged {
-    color: @yellow;
-}
-
-#battery:hover {
-    color: @text;
-}
-
-@keyframes blink {
-    to {
-        background-color: @red;
-        color: @base;
-    }
-}
-
-#battery.critical:not(.charging) {
-    background-color: @red;
-    color: @base;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-/* -----------------------------------------------------
- * Tray
- * ----------------------------------------------------- */
-
-#tray {
-    background-color: @mantle;
-    border-radius: 0px;
-    padding: 2px 14px;
-    margin: 5px 4px;
-    border: none;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-}
-
-/* -----------------------------------------------------
- * Unified Right Pill
- * Design Standard:
+/* Unified Right Pill
  * - Icons: JetBrainsMono Nerd Font standardized on Material Design (nf-md-*).
  * - Padding Symmetry: 2px 14px matches #clock (14px) and #workspaces (10px + 4px button = 14px).
- * - Module Spacing: 0px 6px margins create a 12px gap between icons matching workspace spacing.
- * ----------------------------------------------------- */
+ * - Module Spacing: 0px 6px margins create a 12px gap between icons matching workspace spacing. */
 
 #right-pill {
     background-color: rgba(30, 30, 46, 0.65);
@@ -633,7 +183,6 @@ window#waybar.empty #window {
 #right-pill #network,
 #right-pill #battery,
 #right-pill #custom-exit,
-#right-pill #tray,
 #right-pill #hardware {
     background-color: transparent;
     border: none;
@@ -644,6 +193,7 @@ window#waybar.empty #window {
     color: @subtext1;
     font-size: 22px;
     font-weight: 500;
+    transition: all 0.3s ease;
 }
 
 #right-pill #pulseaudio label,
@@ -672,11 +222,7 @@ window#waybar.empty #window {
     border-radius: 0px;
 }
 
-/* Note: Wi-Fi (nf-md-wifi) has a 29px ink width.
- * - min-width: 32px prevents GTK allocation clipping.
- * - margin-left: 2px with padding-left: 0px ensures edge buffer symmetry with powermenu.
- * - margin-right: 9px maintains comfortable separation from Bluetooth.
- * - custom-exit (powermenu): margin-right: 0px preserves the 14px right edge buffer. */
+/* Wi-Fi (nf-md-wifi) has a 29px ink width; min-width 32px prevents GTK clipping. */
 #right-pill #network:first-child,
 #right-pill #network {
     margin-left: 2px;
@@ -706,9 +252,7 @@ window#waybar.empty #window {
     min-width: 0px;
 }
 
-/* Note: Muted microphone uses nf-md-microphone_off (󰍭).
- * margin: 0px 4px 0px -2px bridges the audio drawer/peek gap, keeping it centered
- * symmetrically between Speakers and Battery. */
+/* Muted microphone (nf-md-microphone_off) centered between Speakers and Battery. */
 #right-pill #pulseaudio.microphone.source-muted {
     background-color: transparent;
     border: none;
@@ -740,10 +284,6 @@ window#waybar.empty #window {
     padding: 0px;
 }
 
-/* Note: Hardware Bridge: Between group/power (battery drawer) and group/hardware,
- * the drawer container introduces extra horizontal space.
- * margin-left: -2px and margin-right: 2px balance the spacing between Battery,
- * Hardware (󰍛 chip), and Powermenu (󰐥) across the right end of the pill. */
 #right-pill #hardware {
     margin-left: -2px;
     margin-right: 2px;
@@ -847,7 +387,7 @@ window#waybar.empty #window {
     color: @text;
 }
 
-/* Glowing indicators only for important/critical states (uniform pure neutral glow) */
+/* Glowing indicators for important/critical states */
 #right-pill #battery.high,
 #right-pill #pulseaudio.super-high,
 #right-pill #custom-battery-peek .high,
@@ -860,7 +400,7 @@ window#waybar.empty #window {
     text-shadow: 0 0 4px rgba(205, 214, 244, 0.8), 0 0 8px rgba(205, 214, 244, 0.6);
 }
 
-/* Faint styling when network, bluetooth, audio or mic is disabled / disconnected / off / muted, or battery warning */
+/* Faint styling when disabled / disconnected / muted / warning */
 #right-pill #network.disconnected,
 #right-pill #network.disabled,
 #right-pill #bluetooth.off,
@@ -880,7 +420,6 @@ window#waybar.empty #window {
     opacity: 0.35;
     text-shadow: none;
 }
-
 
 #right-pill #network.disconnected:hover,
 #right-pill #network.disabled:hover,
@@ -914,7 +453,6 @@ window#waybar.empty #window {
     }
 }
 
-/* Critical battery pulsation between faint and normal glowing in right pill */
 #right-pill #battery.critical,
 #right-pill #custom-battery-peek .critical,
 #right-pill #custom-battery-peek.critical {
@@ -925,4 +463,3 @@ window#waybar.empty #window {
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
 }
-

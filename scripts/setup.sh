@@ -46,7 +46,7 @@ PACKAGES=(
     "hyprland"
     "xdg-desktop-portal-hyprland"
     "waybar"
-    "rofi-wayland"
+    "rofi"
     "dunst"
     "sddm"
     "hyprpaper"
@@ -54,6 +54,8 @@ PACKAGES=(
     "hypridle"
     "wlogout"
     "nwg-displays"
+    "grim"
+    "slurp"
     "qt5-wayland"
     "qt6-wayland"
 
@@ -82,7 +84,7 @@ PACKAGES=(
     "gvfs-mtp"
     "udisks2"
     "file-roller"
-    "p7zip"
+    "7zip"
     "unrar"
     "tumbler"
     "ffmpegthumbnailer"
@@ -111,7 +113,7 @@ PACKAGES=(
     "postgresql"
 
     # Fonts
-    "ttf-font-awesome"
+    "woff2-font-awesome"
     "ttf-jetbrains-mono-nerd"
 
     # GTK Themes

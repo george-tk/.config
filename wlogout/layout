@@ -18,7 +18,7 @@
 }
 {
     "label" : "logout",
-    "action" : "killall -9 Hyprland",
+    "action" : "hyprctl dispatch 'hl.dsp.exit()'",
     "text" : "Exit",
     "keybind" : "e"
 }

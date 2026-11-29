@@ -14,6 +14,9 @@ hl.config({
             size = 3,
             passes = 1,
             new_optimizations = true,
+            -- 1 = frost shader variant, proportional alpha blur (Hyprland 0.57+)
+            variant = 1,
+            proportional = true,
         },
         shadow = {
             enabled = false,

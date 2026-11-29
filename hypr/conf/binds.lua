@@ -151,12 +151,12 @@ hl.bind(mainMod .. " + escape", hl.dsp.exec_cmd("hyprlock"), { description = "Lo
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("wlogout -b 4"), { description = "Power Menu" })
 hl.bind(
 	mainMod .. " + ALT + B",
-	hl.dsp.exec_cmd(home .. "/.config/scripts/battery-peek.sh toggle"),
+	hl.dsp.exec_cmd(home .. "/.config/scripts/peek.sh battery toggle"),
 	{ description = "Peek Battery Percentage" }
 )
 hl.bind(
 	mainMod .. " + ALT + A",
-	hl.dsp.exec_cmd(home .. "/.config/scripts/audio-peek.sh toggle"),
+	hl.dsp.exec_cmd(home .. "/.config/scripts/peek.sh audio toggle"),
 	{ description = "Peek Audio Volume Percentage" }
 )
 hl.bind(
@@ -199,11 +199,35 @@ hl.bind(mainMod .. " + ALT + Space", hl.dsp.exec_cmd("playerctl play-pause"), { 
 hl.bind(mainMod .. " + ALT + Right", hl.dsp.exec_cmd("playerctl next"), { description = "Next Track (Alt)" })
 hl.bind(mainMod .. " + ALT + Left", hl.dsp.exec_cmd("playerctl previous"), { description = "Previous Track (Alt)" })
 hl.bind("XF86WLAN", hl.dsp.exec_cmd("nmcli radio wifi toggle"), { description = "Toggle WiFi" })
-hl.bind("XF86Refresh", hl.dsp.exec_cmd("xdotool key F5"), { description = "Refresh" })
+hl.bind("XF86Refresh", hl.dsp.exec_cmd("wtype -k F5"), { description = "Refresh" })
 
--- Clamshell Mode (Triggered when the lid is closed/opened)
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(home .. "/.config/scripts/lid-handler.sh close"), { locked = true })
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(home .. "/.config/scripts/lid-handler.sh open"), { locked = true })
+-- Clamshell Mode (Pure Lua via Hyprland 0.57+ hl.get_monitors({ all = true }))
+local function find_displays()
+	local internal, ext_count = "eDP-1", 0
+	for _, m in ipairs(hl.get_monitors({ all = true }) or {}) do
+		if m.name:match("^eDP") or m.name:match("^LVDS") or m.name:match("^DSI") then
+			internal = m.name
+		else
+			ext_count = ext_count + 1
+		end
+	end
+	return internal, ext_count
+end
+
+hl.bind("switch:on:Lid Switch", function()
+	local internal, ext_count = find_displays()
+	if ext_count > 0 then
+		hl.monitor({ output = internal, disabled = true })
+	else
+		hl.exec_cmd("loginctl lock-session && systemctl suspend")
+	end
+end, { locked = true })
+
+hl.bind("switch:off:Lid Switch", function()
+	local internal = find_displays()
+	hl.monitor({ output = internal, disabled = false, mode = "preferred", position = "auto", scale = 1 })
+	hl.dispatch(hl.dsp.dpms({ action = "on" }))
+end, { locked = true })
 
 -- Navigate workspaces by number (Pure Lua Consolidation & Monitor Swapping)
 for i = 1, 9 do

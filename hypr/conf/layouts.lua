@@ -1,9 +1,20 @@
-local state = {
-	ratio = 0.50,
-	ratios = {},
-	offset = 0,
-	last_master_idx = nil, -- Tracks the previous window index for the master toggle
-}
+local workspaces_state = {}
+
+local function get_ws_state(targets)
+	local ws_id = 0
+	if targets and targets[1] and targets[1].window and targets[1].window.workspace and targets[1].window.workspace.id then
+		ws_id = targets[1].window.workspace.id
+	end
+	if not workspaces_state[ws_id] then
+		workspaces_state[ws_id] = {
+			ratio = 0.50,
+			ratios = {},
+			offset = 0,
+			last_master_idx = nil,
+		}
+	end
+	return workspaces_state[ws_id]
+end
 
 -- We alternate strictly between cutting from the Left and cutting from the Top
 local sides = { "left", "top" }
@@ -20,20 +31,14 @@ local function clamp(x, min, max)
 	return math.max(min, math.min(max, x))
 end
 
-local function get_ratio(i)
-	if not state.ratios then
-		state.ratios = {}
-	end
+local function get_ratio(state, i)
 	if not state.ratios[i] then
 		state.ratios[i] = state.ratio or 0.5
 	end
 	return state.ratios[i]
 end
 
-local function set_ratio(i, val)
-	if not state.ratios then
-		state.ratios = {}
-	end
+local function set_ratio(state, i, val)
 	state.ratios[i] = clamp(val, 0.1, 0.9)
 end
 
@@ -53,6 +58,7 @@ hl.layout.register("spiral", {
 			return
 		end
 
+		local state = get_ws_state(ctx.targets)
 		local area = ctx.area
 
 		for i, target in ipairs(ctx.targets) do
@@ -60,7 +66,7 @@ hl.layout.register("spiral", {
 				target:place(area)
 			else
 				local side = sides[((i - 1 + state.offset) % #sides) + 1]
-				local r = get_ratio(i)
+				local r = get_ratio(state, i)
 				target:place(ctx:split(area, side, r))
 				area = ctx:split(area, opposite[side], 1.0 - r)
 			end
@@ -70,6 +76,7 @@ hl.layout.register("spiral", {
 	layout_msg = function(ctx, msg)
 		local command, arg = msg:match("^(%S+)%s*(.*)$")
 		local n = #ctx.targets
+		local state = get_ws_state(ctx.targets)
 
 		if command == "default" then
 			state.ratio = 0.5
@@ -82,12 +89,10 @@ hl.layout.register("spiral", {
 				for i = 1, n - 1 do
 					if i < active_idx then
 						-- Ancestor split: to expand active_idx, we decrease the ratio
-						local r = get_ratio(i)
-						set_ratio(i, r - step)
+						set_ratio(state, i, get_ratio(state, i) - step)
 					elseif i == active_idx then
 						-- Immediate split: to expand active_idx, we increase the ratio
-						local r = get_ratio(i)
-						set_ratio(i, r + step)
+						set_ratio(state, i, get_ratio(state, i) + step)
 					end
 				end
 			else
@@ -105,43 +110,27 @@ hl.layout.register("spiral", {
 				if dir == "left" or dir == "right" then
 					-- Adjust right edge (split active_idx, if it's a "left" split)
 					if active_idx < n and get_split_side(active_idx) == "left" then
-						local r = get_ratio(active_idx)
-						if dir == "right" then
-							set_ratio(active_idx, r + step)
-						else
-							set_ratio(active_idx, r - step)
-						end
+						local r = get_ratio(state, active_idx)
+						set_ratio(state, active_idx, dir == "right" and (r + step) or (r - step))
 					end
 					-- Adjust left edges (all ancestor "left" splits)
 					for i = 1, active_idx - 1 do
 						if get_split_side(i) == "left" then
-							local r = get_ratio(i)
-							if dir == "left" then
-								set_ratio(i, r - step)
-							else
-								set_ratio(i, r + step)
-							end
+							local r = get_ratio(state, i)
+							set_ratio(state, i, dir == "left" and (r - step) or (r + step))
 						end
 					end
 				elseif dir == "up" or dir == "down" then
 					-- Adjust bottom edge (split active_idx, if it's a "top" split)
 					if active_idx < n and get_split_side(active_idx) == "top" then
-						local r = get_ratio(active_idx)
-						if dir == "down" then
-							set_ratio(active_idx, r + step)
-						else
-							set_ratio(active_idx, r - step)
-						end
+						local r = get_ratio(state, active_idx)
+						set_ratio(state, active_idx, dir == "down" and (r + step) or (r - step))
 					end
 					-- Adjust top edges (all ancestor "top" splits)
 					for i = 1, active_idx - 1 do
 						if get_split_side(i) == "top" then
-							local r = get_ratio(i)
-							if dir == "up" then
-								set_ratio(i, r - step)
-							else
-								set_ratio(i, r + step)
-							end
+							local r = get_ratio(state, i)
+							set_ratio(state, i, dir == "up" and (r - step) or (r + step))
 						end
 					end
 				end

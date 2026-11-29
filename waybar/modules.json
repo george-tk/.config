@@ -1,46 +1,18 @@
-//  __  __           _       _            
-// |  \/  | ___   __| |_   _| | ___  ___  
-// | |\/| |/ _ \ / _` | | | | |/ _ \/ __| 
-// | |  | | (_) | (_| | |_| | |  __/\__ \ 
-// |_|  |_|\___/ \__,_|\__,_|_|\___||___/ 
-//                                        
-//  
-// by Stephan Raabe (2023) 
-// ----------------------------------------------------- 
-// Note: All module icons are standardized on Material Design Icons (nf-md-*)
-// in JetBrainsMono Nerd Font for consistent 24x24 optical centering and sizing.
-//
+// Waybar Module Definitions
+// All module icons standardized on Material Design Icons (nf-md-*) in JetBrainsMono Nerd Font.
 {
-    // Workspaces
-    "hyprland/workspaces" : {
+    "hyprland/workspaces": {
         "on-click": "activate",
         "active-only": false,
         "all-outputs": true,
         "format": "{name}"
     },
 
-    // Hyprland Window
-    "hyprland/window": {
-        "rewrite": {
-            "(.*) - Brave": "$1",
-            "(.*) - Chromium": "$1",
-            "(.*) - Brave Search": "$1",
-            "(.*) - Outlook": "$1",
-            "(.*) Microsoft Teams": "$1"
-        },
-        "separate-outputs": true
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%d - %H:%M}"
     },
 
-    // Rofi Application Launcher
-    "custom/appmenu": {
-        "format": "Apps",
-        "tooltip-format": "Left: Open the application launcher\nRight: Show all keybindings",
-        "on-click": "rofi -show drun -replace",
-        "on-click-right": "~/.config/ml4w/scripts/keybindings.sh",
-        "tooltip": false
-    },
-    
-    // Power Menu
     "custom/exit": {
         "format": "󰐥",
         "tooltip-format": "Powermenu",
@@ -48,68 +20,39 @@
         "tooltip": false
     },
 
-    // Keyboard State
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
-    },
-
-    // System tray
-    "tray": {
-        // "icon-size": 21,
-        "spacing": 10
-    },
-
-    // Clock
-    "clock": {
-        // "timezone": "America/New_York",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format": "{:%d - %H:%M}"
-    },
-
-    // System
     "custom/system": {
         "format": "󰍛",
         "tooltip": false
     },
 
-    // CPU
     "cpu": {
         "format": "CPU {usage}%",
-        "on-click": "alacritty -e htop"
+        "on-click": "kitty"
     },
 
-    // Memory
     "memory": {
         "format": "RAM {}%",
-        "on-click": "alacritty -e htop"
+        "on-click": "kitty"
     },
 
-    // Harddisc space used
     "disk": {
         "interval": 30,
         "format": "Disk {percentage_used}%",
         "path": "/",
-        "on-click": "alacritty -e htop"
-    }, 
+        "on-click": "kitty"
+    },
 
     "hyprland/language": {
         "format": "Lang {short}"
     },
 
-    // Group Hardware
     "group/hardware": {
         "orientation": "inherit",
         "drawer": {
             "transition-duration": 300,
             "children-class": "not-memory",
             "transition-left-to-right": false
-        },        
+        },
         "modules": [
             "custom/system",
             "disk",
@@ -118,23 +61,21 @@
             "hyprland/language"
         ]
     },
-    
-  // Network
-  "network": {
-    "format-wifi": "󰤨",
-    "format-ethernet": "󰈀 {ifname}",
-    "format-disconnected": "󰤮",
-    "format-disabled": "󰤮",
-    "tooltip-format": " {ifname} via {gwaddri}",
-    "tooltip-format-wifi": "{essid}\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}MHz\nUp: {bandwidthUpBits} Down: {bandwidthDownBits}",
-    "tooltip-format-ethernet": " {ifname}\nIP: {ipaddr}\n up: {bandwidthUpBits} down: {bandwidthDownBits}",
-    "tooltip-format-disconnected": "Disconnected",
-    "max-length": 50,
-    "on-click": "bash -c '~/.config/rofi/wifi-menu.sh'",
-    "on-click-right": "nm-connection-editor"
-  },
 
-    // Group Battery
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀 {ifname}",
+        "format-disconnected": "󰤮",
+        "format-disabled": "󰤮",
+        "tooltip-format": " {ifname} via {gwaddri}",
+        "tooltip-format-wifi": "{essid}\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}MHz\nUp: {bandwidthUpBits} Down: {bandwidthDownBits}",
+        "tooltip-format-ethernet": " {ifname}\nIP: {ipaddr}\n up: {bandwidthUpBits} down: {bandwidthDownBits}",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 50,
+        "on-click": "bash -c '~/.config/rofi/wifi-menu.sh'",
+        "on-click-right": "nm-connection-editor"
+    },
+
     "group/power": {
         "orientation": "inherit",
         "drawer": {
@@ -148,7 +89,6 @@
         ]
     },
 
-    // Battery (Icon only)
     "battery": {
         "states": {
             "critical": 10,
@@ -178,25 +118,22 @@
         "tooltip": false
     },
 
-    // Custom Battery Peek (Keybind triggered)
     "custom/battery-peek": {
-        "exec": "~/.config/scripts/battery-peek.sh status",
+        "exec": "~/.config/scripts/peek.sh battery status",
         "return-type": "json",
         "signal": 8,
         "tooltip": false,
-        "on-click": "~/.config/scripts/battery-peek.sh toggle"
+        "on-click": "~/.config/scripts/peek.sh battery toggle"
     },
 
-    // Custom Audio Peek (Keybind triggered)
     "custom/audio-peek": {
-        "exec": "~/.config/scripts/audio-peek.sh status",
+        "exec": "~/.config/scripts/peek.sh audio status",
         "return-type": "json",
         "signal": 9,
         "tooltip": false,
-        "on-click": "~/.config/scripts/audio-peek.sh toggle"
+        "on-click": "~/.config/scripts/peek.sh audio toggle"
     },
 
-    // Group Audio
     "group/audio": {
         "orientation": "inherit",
         "drawer": {
@@ -210,7 +147,6 @@
         ]
     },
 
-    // Pulseaudio
     "pulseaudio": {
         "states": {
             "super-low": 12,
@@ -247,7 +183,6 @@
         "max-volume": 100
     },
 
-    // Microphone
     "pulseaudio#microphone": {
         "format": "{format_source}",
         "format-bluetooth": "{format_source}",
@@ -262,7 +197,6 @@
         "max-volume": 100
     },
 
-    // Bluetooth
     "bluetooth": {
         "format": "󰂯",
         "format-connected": "󰂱",
@@ -275,24 +209,6 @@
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "interval": 30,
         "on-click": "blueman-manager"
-    },
-
-    // Other
-    "user": {
-        "format": "{user}",
-        "interval": 60,
-        "icon": false
-    },
-
-    // Idle Inhibator
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "tooltip": true,
-        "format-icons":{
-            "activated": "",
-            "deactivated": ""
-        },
-        "on-click-right": "hyprlock"        
     },
 
     "mpris": {
@@ -308,7 +224,6 @@
         "on-click-right": "python3 ~/.config/scripts/go_to_media_player.py"
     },
 
-    // Right Pill Module Group
     "group/right-pill": {
         "orientation": "horizontal",
         "modules": [

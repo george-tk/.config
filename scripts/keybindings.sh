@@ -110,8 +110,8 @@ if [[ -n "$chosen_index" ]] && [[ "$chosen_index" -lt "${#shortcuts[@]}" ]]; the
     # CRITICAL: Allow Rofi to completely shut down and release its keyboard focus
     sleep 0.1
     
-    if [ "$dispatcher" = "__lua" ] && [ -n "$arg" ]; then
-        # Execute the Lua bind callback directly using hyprctl eval (synchronously)
+    if [[ "$dispatcher" == "__lua" || "$dispatcher" == HL.Dispatcher* || "$dispatcher" == function* ]] && [[ "$arg" =~ ^[0-9]+$ ]]; then
+        # Execute the Lua bind callback directly using hyprctl eval (Hyprland 0.56 and 0.57+)
         hyprctl eval "debug.getregistry()[$arg]()" &>/dev/null
     elif [ -n "$dispatcher" ] && [ "$dispatcher" != "none" ]; then
         # Execute the dispatcher directly via hyprctl dispatch (synchronously)

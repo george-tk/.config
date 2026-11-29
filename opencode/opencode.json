@@ -3,6 +3,11 @@
   "model": "opencode/north-mini-code-free",
   "theme": "catppuccin",
   "instructions": [
-    "~/.config/opencode/AGENTS.md"
+    "~/.config/opencode/AGENTS.md",
+    "~/.config/nvim/.agents/rules/ponytail.md",
+    "~/.config/nvim/.agents/rules/caveman.md"
+  ],
+  "skills": [
+    "~/.config/nvim/.agents/skills"
   ]
 }
