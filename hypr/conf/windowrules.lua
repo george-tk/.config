@@ -30,6 +30,12 @@ hl.window_rule({
     border_color = colors.peach,
 })
 
+-- Maximized windows: Accent border so hidden windows in workspace are obvious
+hl.window_rule({
+    match = { fullscreen_state_internal = 1 },
+    border_color = colors.mauve,
+})
+
 -- Rofi: Handled by animations.conf and waybar_sync script
 -- No special rules needed here currently
 

@@ -112,7 +112,16 @@ hl.bind(
 hl.bind(mainMod .. " + M", hl.dsp.layout("swapwithmaster"), { description = "Swap with Master" })
 hl.bind(
 	mainMod .. " + SHIFT + M",
-	hl.dsp.window.fullscreen({ mode = "maximized" }),
+	function()
+		local win = hl.get_active_window()
+		if not win then
+			return
+		end
+		-- Always allow unmaximizing; only maximize when other windows exist in workspace
+		if win.fullscreen == 1 or (win.workspace and win.workspace.windows > 1) then
+			hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized" }))
+		end
+	end,
 	{ description = "Maximize Window" }
 )
 hl.bind(
