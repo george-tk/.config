@@ -10,7 +10,7 @@ local ws = require("conf/workspaces")
 hl.bind(
 	mainMod .. " + " .. mainMod .. "_L",
 	hl.dsp.exec_cmd(home .. "/.config/scripts/toggle-launcher.sh"),
-	{ release = true, description = "Menu" }
+	{ release = true, non_consuming = true, description = "Menu" }
 ) -- Menu
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(home .. "/.config/rofi/wifi-menu.sh"), { description = "WiFi Menu" })
 hl.bind(
